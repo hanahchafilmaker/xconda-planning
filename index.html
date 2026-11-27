@@ -260,6 +260,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
       <li><span class="d">11/23 (월)<em>11/21 슬랙 · 운영 배포</em></span><div><b>Draft 14일 운영 배포 + UI 한글 하드코딩 배포</b><p>Seedance 2.5 Draft 유효기간 7일 → 14일(test 배포 완료)과 UI 한글 하드코딩 8개 파일 $t() 전환을 함께 운영에 반영해요. 담당 태윤. 자세한 내용은 아래 「전체 보기」의 11/21 슬랙 액션 리스트 E·G항을 보세요.</p></div></li>
       <li><span class="d">11/24 (화)<em>11/21 슬랙 · 답변 기한</em></span><div><b>UIUX 개선안 답변 기한 + 가이드 UI 가능 여부</b><p>UIUX 개선안 데모 수정 요청 답변 기한이에요. 가이드 UI 구현 가능 여부도 11/23(월) 저녁 ~ 11/24(화)까지 답변을 받아야 해요. 자세한 내용은 11/21 슬랙 액션 리스트 H·I항을 보세요.</p></div></li>
       <li><span class="d">11/25 (수)<em>17:00–19:00 · Google Meet</em></span><div><b>KAFA 웹세미나 — AI 웹드라마 제작 노하우</b><p>덱 30장, 설명 위주·실습 없음·Q&amp;A 포함. 분담: 이진서 1–5장, 김피디 6–30장. 홍보 방안 의견 수렴 중, 참석 목표 각 100명이에요. 자세한 내용은 11/21 슬랙 액션 리스트 D항을 보세요.</p></div></li>
+      <li><span class="d">11/27 (금)<em>17:30–19:07 · 서울영화센터</em></span><div><b>KOCCA 쇼케이스 — AI 웹드라마 4편 국내 쇼케이스</b><p>17:00 입장 → 17:30 시작 → 17:35 상영 56분 → 18:32 패널토크 25분(조규원·이정섭·곽정환·최은경) → 18:57 촬영·소개·폐회 → 19:07 종료, 19:10–20:20 7층 간담회. 자세한 내용은 아래 「전체 보기」의 11/21 슬랙 액션 리스트를 보세요.</p></div></li>
     </ul>
   </div>
 </section>
@@ -267,7 +268,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
 <!-- 캘린더 — Dev_Xconda -->
 <section id="calendar" aria-labelledby="gcal-h">
   <div class="sec-head"><span class="no">일정</span><h2 id="gcal-h">캘린더 — 이번 주 마일스톤</h2></div>
-  <p class="sec-sub">Dev_Xconda 공개 캘린더예요 (Asia/Seoul · 로그인 없이 볼 수 있어요). 이번 주 마일스톤 4건이 올라가 있어요 — 11/15 G1 [초안] 통과 · 11/16 결정 확정 마감 · 11/17 test 배포·TC 실행 · 11/18 운영 배포. 달력에는 마일스톤만 올라가 있어서, 전유준·권태윤 개발자 업무는 옆 목록에서 따로 보여요.</p>
+  <p class="sec-sub">Dev_Xconda 공개 캘린더예요 (Asia/Seoul · 로그인 없이 볼 수 있어요). 이번 주 마일스톤 4건이 올라가 있어요 — 11/23 Draft 14일 운영 배포 · 11/24 UIUX 개선안 답변 기한 · 11/25 KAFA 웹세미나 · 11/27 KOCCA 쇼케이스. 달력에는 마일스톤만 올라가 있어서, 전유준·권태윤 개발자 업무는 옆 목록에서 따로 보여요.</p>
   <div class="cal-layout">
     <div class="cal-main">
       <div class="gcal-actions">
@@ -2219,7 +2220,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
 /* Developer week list beside the calendar — built live from the task board
    (.tcard owner selects + status), so assignee/status edits and sheet sync
    are reflected here without a second copy of the data.
-   "This week" = due date 11/15–11/21. Fast-track tasks without a parseable
+   "This week" = due date 11/23–11/29. Fast-track tasks without a parseable
    date are listed separately as 날짜 미정 (they cannot go on the calendar). */
 (function(){
   var host=document.getElementById('devWeekList');
@@ -2228,7 +2229,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
     {name:'전유준',role:'결제 · 블로킹보드'},
     {name:'권태윤',role:'턴/Kling · MiniMax'}
   ];
-  var WDAY={15:'일',16:'월',17:'화',18:'수',19:'목',20:'금',21:'토'};
+  var WDAY={23:'월',24:'화',25:'수',26:'목',27:'금',28:'토',29:'일'};
   var SLAB={doing:'진행',done:'완료',wait:'대기',todo:'대기',check:'대기'};
   function parseDay(due){
     var m=due.match(/11\/(\d{1,2})/);
@@ -2254,7 +2255,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
         fast:!!(grp&&grp.getAttribute('data-group')==='fast'),
         card:card
       };
-      if(item.day!==null&&item.day>=15&&item.day<=21)dated.push(item);
+      if(item.day!==null&&item.day>=23&&item.day<=29)dated.push(item);
       else if(item.fast)undated.push(item);
     });
     dated.sort(function(a,b){return a.day-b.day||a.id.localeCompare(b.id);});
@@ -2310,7 +2311,7 @@ details.fold summary{cursor:pointer;font-weight:900;font-size:17px;padding:18px 
         block.appendChild(ul);
       }else{
         var p=document.createElement('p');p.className='dw-empty';
-        p.textContent='이번 주(11/15~11/21) 날짜가 잡힌 일정이 없어요.';
+        p.textContent='이번 주(11/23~11/29) 날짜가 잡힌 일정이 없어요.';
         block.appendChild(p);
       }
       if(data.undated.length){
