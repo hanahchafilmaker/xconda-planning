@@ -98,6 +98,19 @@
       section { margin-top: 38px; }
       h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.01em; }
       .sec-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+      /* Collapsible sections */
+      details.fold > summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+      details.fold > summary::-webkit-details-marker { display: none; }
+      details.fold > summary::marker { content: ''; }
+      .fold-chev { flex: 0 0 auto; font-size: 20px; line-height: 1.25; color: var(--muted); transition: transform .15s ease; user-select: none; }
+      details.fold[open] > summary .fold-chev { transform: rotate(90deg); }
+      .fold-titles { flex: 1 1 auto; min-width: 0; }
+      .fold-head h2 { margin-bottom: 4px; }
+      .fold-head .sec-note { margin-bottom: 0; }
+      .fold-head p:not(.sec-note) { margin: 10px 0 0; }
+      .fold-body { margin-top: 16px; }
+      .quicknav button { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; font: inherit; }
+      .quicknav button:hover { border-color: var(--accent); color: var(--accent-strong); }
 
       /* How-to cards */
       .howto { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
@@ -484,12 +497,16 @@
         <a href="#approval-h" data-i18n="navApproval">승인 대기</a>
         <a href="#entry-h" data-i18n="navEntry">게시물 입력</a>
         <a href="#log-h" data-i18n="navLog">대장 Log</a>
+        <button type="button" id="expandAllBtn" data-i18n="expandAll">모두 펼치기</button>
+        <button type="button" id="collapseAllBtn" data-i18n="collapseAll">모두 접기</button>
       </nav>
 
       <section aria-labelledby="howto-h">
-        <h2 id="howto-h" data-i18n="howtoTitle">사용법</h2>
-        <p class="sec-note" data-i18n="howtoNote">게시 링크를 만들 때 지키는 7가지 규칙입니다.</p>
-        <div class="howto">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="howto-h" data-i18n="howtoTitle">사용법</h2>
+<p class="sec-note" data-i18n="howtoNote">게시 링크를 만들 때 지키는 7가지 규칙입니다.</p></span></summary>
+<div class="fold-body">
+<div class="howto">
           <div class="how-card"><span class="how-num">1</span><p data-i18n="how1">노란 칸(게시일 · 채널 · 캠페인 · content · 도착 URL)만 입력합니다. 채널과 캠페인은 목록에서 고릅니다.</p></div>
           <div class="how-card"><span class="how-num">2</span><p data-i18n="how2">최종 링크는 자동으로 만들어집니다. 그대로 복사해 게시물에 붙입니다.</p></div>
           <div class="how-card"><span class="how-num">3</span><p data-i18n="how3">검사 결과가 OK가 아니면, 표시된 문제를 고친 뒤 게시합니다.</p></div>
@@ -499,12 +516,16 @@
           <div class="how-card"><span class="how-num">7</span><p data-i18n="how7">잘못 게시된 링크는 지우지 말고 그대로 두고, 바로 아래 줄에 고친 링크를 새로 적습니다.</p></div>
         </div>
         <p class="note-bar" data-i18n="utmTermNote">유료 검색 광고(utm_term)는 처리 방식이 정해지면 칸을 추가할 예정입니다.</p>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="gcal-h">
-        <h2 id="gcal-h" data-i18n="gcalTitle">캘린더</h2>
-        <p class="sec-note" data-i18n="gcalNote">공개 캘린더입니다 — 로그인하지 않아도 누구나 일정을 볼 수 있습니다. (XCONDA 공용 캘린더 — MHW와 공유됨)</p>
-        <div class="gcal-actions">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="gcal-h" data-i18n="gcalTitle">캘린더</h2>
+<p class="sec-note" data-i18n="gcalNote">공개 캘린더입니다 — 로그인하지 않아도 누구나 일정을 볼 수 있습니다. (XCONDA 공용 캘린더 — MHW와 공유됨)</p></span></summary>
+<div class="fold-body">
+<div class="gcal-actions">
           <a class="gcal-open" href="https://calendar.google.com/calendar/embed?src=7049e01655e7c893b7685a6c0b493fe7224186f9feab77908a284726fb7ce03d%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener" data-i18n="gcalOpen">Google 캘린더에서 열기 ↗</a>
           <button type="button" class="gcal-open" id="gcalReload" data-i18n="gcalReload">캘린더 다시 불러오기</button>
         </div>
@@ -523,12 +544,16 @@
             <div><span data-i18n="labelStatus2">상태</span><span data-i18n="statusScheduled">예약 Scheduled</span></div>
           </div>
         </article>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="geo-sched-h">
-        <h2 id="geo-sched-h" data-i18n="geoSchedTitle">GEO 콘텐츠 10편 게시 일정</h2>
-        <p class="sec-note" data-i18n="geoSchedNote">날짜는 각 우선 게시 주의 월요일입니다 — 브리프는 주 단위(12월 2주~1월 4주)만 명시합니다. 담당: 차하나 1편 · 최종현 3편 · 김재환 3편 · 황보민혁 3편. 각 편은 허브 블로그글 2편(Q&amp;A 1편 + 제작기 1편) + 유튜브 3~5분 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
-        <div class="table-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="geo-sched-h" data-i18n="geoSchedTitle">GEO 콘텐츠 10편 게시 일정</h2>
+<p class="sec-note" data-i18n="geoSchedNote">날짜는 각 우선 게시 주의 월요일입니다 — 브리프는 주 단위(12월 2주~1월 4주)만 명시합니다. 담당: 차하나 1편 · 최종현 3편 · 김재환 3편 · 황보민혁 3편. 각 편은 허브 블로그글 2편(Q&amp;A 1편 + 제작기 1편) + 유튜브 3~5분 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p></span></summary>
+<div class="fold-body">
+<div class="table-card">
           <table>
             <thead>
               <tr><th scope="col">날짜</th><th scope="col">#</th><th scope="col">제목</th><th scope="col">담당</th><th scope="col">우선 게시</th></tr>
@@ -547,12 +572,16 @@
             </tbody>
           </table>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="press-h">
-        <h2 id="press-h" data-i18n="pressTitle">12월 언론 기사 2건</h2>
-        <p class="sec-note" data-i18n="pressNote">담당: 초안·게재 황보민혁 PD, 팩트체크·공개 범위 확인 차하나 PD, 컨펌 대표. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
-        <article class="sched-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="press-h" data-i18n="pressTitle">12월 언론 기사 2건</h2>
+<p class="sec-note" data-i18n="pressNote">담당: 초안·게재 황보민혁 PD, 팩트체크·공개 범위 확인 차하나 PD, 컨펌 대표. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p></span></summary>
+<div class="fold-body">
+<article class="sched-card">
           <h3>기사 1 — 사업 성과 (플랫폼 소개 + 쇼케이스 통합)</h3>
           <p class="sched-topic">가제: 큐브베리, AI 웹드라마 4편 제작 및 쇼케이스… Xconda 기반 AI 콘텐츠 제작 생태계 확대</p>
           <p><strong>핵심 메시지:</strong> 큐브베리는 AI 툴 회사가 아니라 직접 드라마를 만드는 제작사이고, 그 제작을 가능하게 만든 것이 자체 플랫폼이다.</p>
@@ -593,13 +622,17 @@
             </table>
           </div>
         </article>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="fest-h">
-        <h2 id="fest-h" data-i18n="festTitle">2026 전국민 AI 페스티벌 — DDP C-02</h2>
-        <p class="sec-note" data-i18n="festNote">2026-12-11 (금)~12/13 (일), 동대문디자인플라자(DDP) 아트홀. AI 생활 콘텐츠존 C-02, 3m×3m 기본부스, 전시내용 'AI 활용 웹드라마 제작'. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
-        <p style="background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600;" data-i18n="festWarn">⚠️ 벽체 그래픽의 '500 웰컴 크레딧' 문구는 삭제해야 합니다 — 웰컴 신규 지급은 11/29 대표 결정으로 즉시 중단됐고 재개 승인 전까지 유지됩니다. 수정본을 받고 12/10 세팅 전에 재확인하세요.</p>
-        <div class="table-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="fest-h" data-i18n="festTitle">2026 전국민 AI 페스티벌 — DDP C-02</h2>
+<p class="sec-note" data-i18n="festNote">2026-12-11 (금)~12/13 (일), 동대문디자인플라자(DDP) 아트홀. AI 생활 콘텐츠존 C-02, 3m×3m 기본부스, 전시내용 'AI 활용 웹드라마 제작'. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
+        <p style="background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600;" data-i18n="festWarn">⚠️ 벽체 그래픽의 '500 웰컴 크레딧' 문구는 삭제해야 합니다 — 웰컴 신규 지급은 11/29 대표 결정으로 즉시 중단됐고 재개 승인 전까지 유지됩니다. 수정본을 받고 12/10 세팅 전에 재확인하세요.</p></span></summary>
+<div class="fold-body">
+<div class="table-card">
           <table>
             <thead>
               <tr><th scope="col">날짜·시간</th><th scope="col">내용</th><th scope="col">비고</th></tr>
@@ -618,12 +651,16 @@
         <p><strong>물류:</strong> 차량 5톤 이하·높이 3.5m 이하, 하역장은 하차·상차 약 30분만 주차 가능.</p>
         <p><strong>인력:</strong> 5명 교대(이진서·황보민혁·최종현·허재구·차하나) — 교대 운영으로 빈 시간 없이 상주. 부스 내 판매 불가, 벽체 내 별도 현수막 금지.</p>
         <p><strong>진행 상태:</strong> 벽체 그래픽 회신 완료, 최종 부스 이미지는 주최 측에서 아직 안 옴. 액션 플랜(시간·역할·고객 응대)은 12/10 오후 최종 결정.</p>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="camp-h">
-        <h2 id="camp-h" data-i18n="campTitle">캠페인</h2>
-        <p class="sec-note" data-i18n="campNote">확정된 캠페인 3건입니다. 새 캠페인은 시작 3영업일 전에 요청하고, 형식은 주제_YYYYMM (영문 소문자 · 숫자 · 밑줄만)입니다.</p>
-        <div class="campaigns">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="camp-h" data-i18n="campTitle">캠페인</h2>
+<p class="sec-note" data-i18n="campNote">확정된 캠페인 3건입니다. 새 캠페인은 시작 3영업일 전에 요청하고, 형식은 주제_YYYYMM (영문 소문자 · 숫자 · 밑줄만)입니다.</p></span></summary>
+<div class="fold-body">
+<div class="campaigns">
           <article class="camp">
             <div class="camp-head"><span class="camp-name">flexboard_202611</span><span class="badge badge-ok" data-i18n="badgeConfirmed">확정</span></div>
             <p class="camp-purpose" data-i18n="camp1Purpose">FLEXBOARD 11월 노출 · 가입</p>
@@ -652,12 +689,16 @@
             </dl>
           </article>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="docs-h">
-        <h2 id="docs-h" data-i18n="docsTitle">중요 문서·링크</h2>
-        <p class="sec-note" data-i18n="docsNote">영어 콘텐츠 작업은 1번 워크스페이스에서 시작합니다. 2~4번은 그 안에 있습니다.</p>
-        <div class="doc-list">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="docs-h" data-i18n="docsTitle">중요 문서·링크</h2>
+<p class="sec-note" data-i18n="docsNote">영어 콘텐츠 작업은 1번 워크스페이스에서 시작합니다. 2~4번은 그 안에 있습니다.</p></span></summary>
+<div class="fold-body">
+<div class="doc-list">
           <article class="doc-card">
             <span class="doc-num">1</span>
             <div class="doc-body">
@@ -699,13 +740,16 @@
             </div>
           </article>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="social-h">
-        <h2 id="social-h" data-i18n="socialTitle">공식 소셜 계정</h2>
-        <p class="sec-note" data-i18n="socialNote">게시·연결할 때 아래 공식 계정만 사용합니다.</p>
-
-        <div class="social-group">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="social-h" data-i18n="socialTitle">공식 소셜 계정</h2>
+<p class="sec-note" data-i18n="socialNote">게시·연결할 때 아래 공식 계정만 사용합니다.</p></span></summary>
+<div class="fold-body">
+<div class="social-group">
           <h3><span data-i18n="socialEnTitle">영어 계정</span> <span class="group-tag">English</span></h3>
           <div class="table-card">
             <table>
@@ -746,12 +790,16 @@
 
         <p class="social-note" data-i18n="socialAutoNote">[확인 필요] 허브 자동 게시가 @xconda_ai로 연결되는지 확인이 필요합니다.</p>
         <p class="social-note" data-i18n="socialFooterNote">이상한 점이 있거나 링크가 안 열리면 이 스레드에 알려주세요.</p>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="collab-h">
-        <h2 id="collab-h" data-i18n="collabTitle">MHW 협업 현황</h2>
-        <p class="sec-note" data-i18n="collabNote">MHW 팀과의 소통 방식, 30/60/90일 계획 수령 내역, 검토 범위와 역할 분담입니다.</p>
-        <div class="info-grid">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="collab-h" data-i18n="collabTitle">MHW 협업 현황</h2>
+<p class="sec-note" data-i18n="collabNote">MHW 팀과의 소통 방식, 30/60/90일 계획 수령 내역, 검토 범위와 역할 분담입니다.</p></span></summary>
+<div class="fold-body">
+<div class="info-grid">
           <article class="info-card">
             <h3 data-i18n="collabCommTitle">소통 · 회신 기준</h3>
             <p data-i18n="collabCommBody">MHW 팀 공용 이메일로 소통합니다. 회신은 24시간 이내가 원칙이고, 상황에 따라 24~48시간이 걸릴 수 있습니다. 이메일은 한국어와 영어를 함께 씁니다 — 해외 팀원이 번역하는 과정에서 내용이 잘못 전달되는 것을 막기 위해서입니다.</p>
@@ -778,12 +826,16 @@
             </ul>
           </article>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="access-h">
-        <h2 id="access-h" data-i18n="accessTitle">권한·워크플로 결정</h2>
-        <p class="sec-note" data-i18n="accessNote">차하나 PD가 2026-11-13에 MHW에 안내한 내용입니다. 가격 항목은 2026-11-20 정책 확정본(v3_final)으로 갱신했습니다. 미결 항목은 날짜를 약속하지 않고 정리되는 대로 공유합니다.</p>
-        <div class="def-list">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="access-h" data-i18n="accessTitle">권한·워크플로 결정</h2>
+<p class="sec-note" data-i18n="accessNote">차하나 PD가 2026-11-13에 MHW에 안내한 내용입니다. 가격 항목은 2026-11-20 정책 확정본(v3_final)으로 갱신했습니다. 미결 항목은 날짜를 약속하지 않고 정리되는 대로 공유합니다.</p></span></summary>
+<div class="fold-body">
+<div class="def-list">
           <div class="def-item"><span class="k">Notion</span><p data-i18n="accessNotion">jlee@mhwdigital.ai를 게스트로 초대합니다. 글 흐름은 Draft → In Review → 승인/수정 → 게시이며, 차하나 PD가 검토합니다.</p></div>
           <div class="def-item"><span class="k" data-i18n="accessHubKey">허브 게시</span><p data-i18n="accessHub">승인된 글은 hub.xconda.ai/en에 고유 주소로 게시되고 사이트맵에 포함됩니다.</p></div>
           <div class="def-item"><span class="k" data-i18n="accessSocialKey">소셜 접근</span><p data-i18n="accessSocial">계정은 큐브베리 소유이며, MHW는 역할 권한으로 접근합니다 (YouTube Editor, Meta 비즈니스, X는 추후 안내).</p></div>
@@ -794,22 +846,30 @@
           <div class="def-item"><span class="k" data-i18n="accessCaseKey">사례</span><p data-i18n="accessCase">KBS 다큐부터 영문 사례를 준비 중입니다.</p></div>
           <div class="def-item"><span class="k" data-i18n="accessPriceKey">가격</span><p data-i18n="accessPrice">팩트시트가 기준입니다. 구독 요금제는 v3_final(2026-11-20)로 확정됐지만 아직 발표 전이고, Stripe는 일시 중지 중입니다 — 사용자에게 안내하지 마세요.</p></div>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="linkrules-h">
-        <h2 id="linkrules-h" data-i18n="linkRulesTitle">링크 기준</h2>
-        <p class="sec-note" data-i18n="linkRulesNote">허브 글과 SNS·커뮤니티 글에서 링크를 거는 기준입니다 (차하나 PD, 2026-11-13).</p>
-        <div class="howto">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="linkrules-h" data-i18n="linkRulesTitle">링크 기준</h2>
+<p class="sec-note" data-i18n="linkRulesNote">허브 글과 SNS·커뮤니티 글에서 링크를 거는 기준입니다 (차하나 PD, 2026-11-13).</p></span></summary>
+<div class="fold-body">
+<div class="howto">
           <div class="how-card"><span class="how-num">1</span><p data-i18n="linkRule1">허브 글 안의 제품·가격·가입 링크는 www.xconda.ai로 겁니다. 허브 글끼리의 링크는 자유롭게 겁니다.</p></div>
           <div class="how-card"><span class="how-num">2</span><p data-i18n="linkRule2">SNS·커뮤니티 글은 www 또는 해당 허브 글에 UTM을 붙여 링크합니다.</p></div>
           <div class="how-card"><span class="how-num">3</span><p data-i18n="linkRule3">게시된 허브 글 주소는 Notion의 Hub URL 칸에 채워 드립니다.</p></div>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="recent-h">
-        <h2 id="recent-h" data-i18n="recentTitle">최근 게시물</h2>
-        <p class="sec-note" data-i18n="recentNote">최근에 올라간 홍보 게시물입니다.</p>
-        <article class="post-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="recent-h" data-i18n="recentTitle">최근 게시물</h2>
+<p class="sec-note" data-i18n="recentNote">최근에 올라간 홍보 게시물입니다.</p></span></summary>
+<div class="fold-body">
+<article class="post-card">
           <h3 data-i18n="recentPostTitle">Seedream 5.5 출시 및 40% 할인 홍보 배너 업로드 완료</h3>
           <p class="post-meta" data-i18n="recentPostMeta">2026-11-13 · 차하나 PD 공유 · 필요하면 배너 원본 소스나 추가 자료를 요청할 수 있습니다.</p>
           <div class="post-links">
@@ -818,12 +878,16 @@
           </div>
           <p class="post-meta" style="margin:12px 0 0;" data-i18n="recentXNote">X 게시물은 한국 X 계정 @xconda_ai(사용 중)에서 게시됐습니다.</p>
         </article>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="ch-h">
-        <h2 id="ch-h" data-i18n="chTitle">채널표</h2>
-        <p class="sec-note" data-i18n="chNote">UTM 규칙 v1.0 §4 조합표 기준, 채널 12개입니다. 구글 검색 광고는 처리 방식이 결정되기 전까지 넣지 않습니다.</p>
-        <div class="table-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="ch-h" data-i18n="chTitle">채널표</h2>
+<p class="sec-note" data-i18n="chNote">UTM 규칙 v1.0 §4 조합표 기준, 채널 12개입니다. 구글 검색 광고는 처리 방식이 결정되기 전까지 넣지 않습니다.</p></span></summary>
+<div class="fold-body">
+<div class="table-card">
           <table>
             <thead>
               <tr><th scope="col" data-i18n="thChannel">채널</th><th scope="col">utm_source</th><th scope="col">utm_medium</th><th scope="col" data-i18n="thNotes">비고</th></tr>
@@ -844,12 +908,16 @@
             </tbody>
           </table>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="approval-h">
-        <h2 id="approval-h" data-i18n="approvalTitle">승인 대기</h2>
-        <p class="sec-note" data-i18n="approvalNote">시트 「승인 대기 Approval」 탭에 등록된 항목입니다. MHW는 노션에서 글을 쓰고, 큐브베리가 여기서 승인합니다. 대기 항목은 나서영이 시트에 직접 추가합니다.</p>
-        <div class="queue-wrap" id="queueWrap">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="approval-h" data-i18n="approvalTitle">승인 대기</h2>
+<p class="sec-note" data-i18n="approvalNote">시트 「승인 대기 Approval」 탭에 등록된 항목입니다. MHW는 노션에서 글을 쓰고, 큐브베리가 여기서 승인합니다. 대기 항목은 나서영이 시트에 직접 추가합니다.</p></span></summary>
+<div class="fold-body">
+<div class="queue-wrap" id="queueWrap">
           <div class="queue-toolbar">
             <span class="queue-count" id="queueCount"></span>
             <button type="button" class="lookup-btn" id="queueRefreshBtn" data-i18n="approvalRefresh">목록 새로고침</button>
@@ -863,12 +931,16 @@
           <div class="queue-list" id="queueList"></div>
           <p class="queue-empty" id="queueEmpty" data-i18n="approvalEmpty">승인 대기 중인 항목이 없습니다</p>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="publish-h">
-        <h2 id="publish-h" data-i18n="publishTitle">승인됨 · 게시 대기</h2>
-        <p class="sec-note" data-i18n="publishNote">승인이 끝난 항목입니다. 허브에 게시한 뒤 Hub URL을 넣고 [게시 완료]를 누르면 노션 상태가 Published로 바뀌고 이 목록에서 사라집니다.</p>
-        <div class="queue-wrap" id="publishWrap">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="publish-h" data-i18n="publishTitle">승인됨 · 게시 대기</h2>
+<p class="sec-note" data-i18n="publishNote">승인이 끝난 항목입니다. 허브에 게시한 뒤 Hub URL을 넣고 [게시 완료]를 누르면 노션 상태가 Published로 바뀌고 이 목록에서 사라집니다.</p></span></summary>
+<div class="fold-body">
+<div class="queue-wrap" id="publishWrap">
           <div class="queue-toolbar">
             <span class="queue-count" id="publishCount"></span>
             <button type="button" class="lookup-btn" id="publishRefreshBtn" data-i18n="publishRefresh">목록 새로고침</button>
@@ -882,12 +954,16 @@
           <div class="queue-list" id="publishList"></div>
           <p class="queue-empty" id="publishEmpty" data-i18n="publishEmpty">게시 대기 중인 승인 항목이 없습니다</p>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="entry-h">
-        <h2 id="entry-h" data-i18n="formTitle">게시물 입력</h2>
-        <p class="sec-note" data-i18n="formNote2">시트를 열지 않고 여기서 바로 입력합니다.</p>
-        <div class="form-card" id="formCard">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="entry-h" data-i18n="formTitle">게시물 입력</h2>
+<p class="sec-note" data-i18n="formNote2">시트를 열지 않고 여기서 바로 입력합니다.</p></span></summary>
+<div class="fold-body">
+<div class="form-card" id="formCard">
           <p class="form-notice" data-i18n="formNotice">입력한 내용은 시트에 바로 저장됩니다. 대시보드 화면은 스냅샷이라 새로 입력한 내용이 보이는 건 다음 갱신 때입니다.</p>
 
           <div class="form-locked" id="formLocked">
@@ -1004,12 +1080,16 @@
 
           <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
         </div>
-      </section>
+</div>
+</details>
+</section>
 
       <section aria-labelledby="log-h">
-        <h2 id="log-h" data-i18n="logTitle">대장 Log</h2>
-        <p class="sec-note" data-i18n="logNote">게시한 링크를 한 줄씩 기록하는 곳입니다.</p>
-        <article class="log-card">
+<details class="fold">
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="log-h" data-i18n="logTitle">대장 Log</h2>
+<p class="sec-note" data-i18n="logNote">게시한 링크를 한 줄씩 기록하는 곳입니다.</p></span></summary>
+<div class="fold-body">
+<article class="log-card">
           <div class="log-head">
             <span class="date">2026-11-15</span>
             <span>Instagram</span>
@@ -1027,7 +1107,9 @@
           </div>
           <p class="empty-note" data-i18n="emptyNote">대장 기록은 예시 1건뿐이고, 실제 기록은 아직 없습니다. 이 예시 행은 실제 기록을 시작하면 시트에서 지우는 행입니다.</p>
         </article>
-      </section>
+</div>
+</details>
+</section>
 
       <footer>
         <p data-i18n="footerDate">기준일 2026-11-13 · UTM 규칙 v1.0 (2026-11-13 확정)</p>
@@ -1054,6 +1136,8 @@
           navApproval: { ko: '승인 대기', en: 'Approval queue' },
           navEntry: { ko: '게시물 입력', en: 'New post' },
           navLog: { ko: '대장 Log', en: 'Post log' },
+          expandAll: { ko: '모두 펼치기', en: 'Expand all' },
+          collapseAll: { ko: '모두 접기', en: 'Collapse all' },
           howtoTitle: { ko: '사용법', en: 'How to use' },
           howtoNote: { ko: '게시 링크를 만들 때 지키는 7가지 규칙입니다.', en: 'Seven rules to follow when you create a post link.' },
           how1: { ko: '노란 칸(게시일 · 채널 · 캠페인 · content · 도착 URL)만 입력합니다. 채널과 캠페인은 목록에서 고릅니다.', en: 'Fill in the yellow cells only (post date, channel, campaign, content, landing URL). Pick the channel and campaign from the lists.' },
@@ -1630,7 +1714,7 @@
             if (typeof loadPublish === 'function') loadPublish();
           });
           if (input) input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (submit) submit.click(); } });
-          if (viewOnly) viewOnly.addEventListener('click', function () { closeGate(); updateLockUI(); var h = el('entry-h'); if (h) h.scrollIntoView(); });
+          if (viewOnly) viewOnly.addEventListener('click', function () { closeGate(); updateLockUI(); var h = el('entry-h'); if (h) { openFoldFor(h); h.scrollIntoView(); } });
           if (unlock) unlock.addEventListener('click', function () { openGate(false); });
           updateLockUI();
           if (!teamCode) openGate(false); else closeGate();
@@ -2511,6 +2595,30 @@
           renderQueue();
           if (getTeamCode()) loadQueue();
         }
+
+        /* Collapsible sections: open the target section before jumping to it */
+        var foldDetails = Array.prototype.slice.call(document.querySelectorAll('details.fold'));
+        function openFoldFor(target) {
+          if (!target || !target.closest) return;
+          var d = target.closest('details.fold');
+          if (d) d.open = true;
+        }
+        var navLinks = document.querySelectorAll('.quicknav a[href^="#"]');
+        for (var ni = 0; ni < navLinks.length; ni++) {
+          navLinks[ni].addEventListener('click', function () {
+            var t = document.getElementById(this.getAttribute('href').slice(1));
+            if (t) openFoldFor(t);
+          });
+        }
+        function openFoldFromHash() {
+          if (location.hash) { var t = document.getElementById(location.hash.slice(1)); openFoldFor(t); }
+        }
+        window.addEventListener('hashchange', openFoldFromHash);
+        openFoldFromHash();
+        var expandBtn = document.getElementById('expandAllBtn');
+        var collapseBtn = document.getElementById('collapseAllBtn');
+        if (expandBtn) expandBtn.addEventListener('click', function () { foldDetails.forEach(function (d) { d.open = true; }); });
+        if (collapseBtn) collapseBtn.addEventListener('click', function () { foldDetails.forEach(function (d) { d.open = false; }); });
 
         setMode('log_add');
         initGate();
