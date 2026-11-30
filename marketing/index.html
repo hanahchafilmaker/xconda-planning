@@ -493,6 +493,7 @@
 
       <nav class="quicknav" aria-label="바로가기">
         <a href="#gcal-h" data-i18n="navCal">캘린더</a>
+        <a href="#geoMeasure-h" data-i18n="navGeoMeasure">GEO 측정</a>
         <a href="#weekly-h" data-i18n="navWeekly">주별 일정</a>
         <a href="#approval-h" data-i18n="navApproval">승인 대기</a>
         <a href="#entry-h" data-i18n="navEntry">게시물 입력</a>
@@ -544,6 +545,82 @@
             <div><span data-i18n="labelStatus2">상태</span><span data-i18n="statusScheduled">예약 Scheduled</span></div>
           </div>
         </article>
+</div>
+</details>
+</section>
+
+      <section aria-labelledby="geoMeasure-h">
+<details class="fold" open>
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="geoMeasure-h" data-i18n="geoMeasureTitle">GEO 측정</h2>
+<p class="sec-note" data-i18n="geoMeasureNote">AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/4(금) 대표 보고용 기준점이며, 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.</p></span></summary>
+<div class="fold-body">
+<div class="statusline" aria-label="GEO 기준점과 최신 측정">
+          <span class="stat" data-i18n="geoMeasureBase">기준점 11/29 · Gemini 1회 <b>0%</b> (0/30)</span>
+          <span class="stat" data-i18n="geoMeasureLatest">최신 11/30 · Gemini 3회 <b>0%</b> (0/90)</span>
+          <span class="stat" data-i18n="geoMeasureChange">변화 <b>0%p</b></span>
+        </div>
+<h3 data-i18n="geoMeasureLatestTitle">최신 측정 — 2026-11-30 (Gemini 3회 반복)</h3>
+<div class="table-card">
+          <table>
+            <thead>
+              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Xconda</b></td><td>0/90</td><td><b>0%</b></td></tr>
+              <tr><td>Runway</td><td>55/90</td><td>61.1%</td></tr>
+              <tr><td>LTX Studio</td><td>18/90</td><td>20.0%</td></tr>
+              <tr><td>Higgsfield</td><td>8/90</td><td>8.9%</td></tr>
+              <tr><td>Krea</td><td>5/90</td><td>5.6%</td></tr>
+              <tr><td>Freepik</td><td>2/90</td><td>2.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+<p class="note-bar" data-i18n="geoMeasureLatestNote">90호출 전부 성공, 실패 0건. 3회 모두 0/30으로 편차 0%p, 안정적입니다.</p>
+<h3 data-i18n="geoMeasureBaseTitle">기준점 — 2026-11-29 (Gemini 1회)</h3>
+<div class="table-card">
+          <table>
+            <thead>
+              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Xconda</b></td><td>0/30</td><td><b>0%</b></td></tr>
+              <tr><td>Runway</td><td>—</td><td>63.3%</td></tr>
+              <tr><td>LTX Studio</td><td>—</td><td>20.0%</td></tr>
+              <tr><td>Higgsfield</td><td>—</td><td>13.3%</td></tr>
+              <tr><td>Krea</td><td>—</td><td>10.0%</td></tr>
+              <tr><td>Freepik</td><td>—</td><td>3.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+<h3 data-i18n="geoMeasureEngineTitle">엔진별 상태</h3>
+<div class="table-card">
+          <table>
+            <thead>
+              <tr><th scope="col" data-i18n="geoMeasureThEngine">엔진</th><th scope="col" data-i18n="geoMeasureThStatus">상태</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gemini</td><td data-i18n="geoMeasureGeminiStatus">측정됨 (11/30, 3회 반복)</td></tr>
+              <tr><td>ChatGPT</td><td data-i18n="geoMeasureKeyWait">미측정 — API 키 대기 중</td></tr>
+              <tr><td>Perplexity</td><td data-i18n="geoMeasureKeyWait">미측정 — API 키 대기 중</td></tr>
+              <tr><td>Claude</td><td data-i18n="geoMeasureKeyWait">미측정 — API 키 대기 중</td></tr>
+            </tbody>
+          </table>
+        </div>
+<h3 data-i18n="geoMeasureTrendTitle">주별 추이</h3>
+<div class="table-card">
+          <table>
+            <thead>
+              <tr><th scope="col" data-i18n="geoMeasureThDate">날짜</th><th scope="col" data-i18n="geoMeasureThCalls">호출</th><th scope="col" data-i18n="geoMeasureThXconda">엑스콘다 언급률</th><th scope="col" data-i18n="geoMeasureThChange">변화</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>11/29</td><td>30</td><td><b>0%</b></td><td>—</td></tr>
+              <tr><td>11/30</td><td>90</td><td><b>0%</b></td><td>0%p</td></tr>
+            </tbody>
+          </table>
+        </div>
+<p class="note-bar" data-i18n="geoMeasureMethod">측정 방법: 질문 30개 고정 · 4엔진 × 30문항 × 3회 반복 = 360호출/주 · 매주 월요일 09:00 · 지표: 언급률·SoM·출처 인용률·평균 언급 순서.</p>
+<p class="note-bar" data-i18n="geoMeasureCaution">주의: MHW 30/60/90 KPI 시트의 GEO Score 50.4 / SoM 30.5%와는 측정 방식이 달라 직접 비교하지 않습니다.</p>
+<p data-i18n="geoMeasureReports">최신 리포트 파일: 리포트_20261130_0059.html · 리포트_20261129_0146.html — 측정 설계: 02-geo-som-measurement-design, 12/4 보고 초안: 1204_GEO.md</p>
 </div>
 </details>
 </section>
@@ -1123,6 +1200,7 @@
           statScheduled: { ko: '예정 게시물 <b>1건</b> · 11/15', en: 'Scheduled post <b>1</b> · Nov 15' },
           statLog: { ko: '대장 기록 <b>1건</b> <span class="tag">예시</span>', en: 'Log entries <b>1</b> <span class="tag">Example</span>' },
           navCal: { ko: '캘린더', en: 'Calendar' },
+          navGeoMeasure: { ko: 'GEO 측정', en: 'GEO Measurement' },
           navGeo: { ko: 'GEO 일정', en: 'GEO schedule' },
           navPress: { ko: '언론 기사', en: 'Press' },
           navFest: { ko: '페스티벌', en: 'Festival' },
@@ -1214,6 +1292,30 @@
           gcalOpen: { ko: 'Google 캘린더에서 열기 ↗', en: 'Open in Google Calendar ↗' },
           gcalReload: { ko: '캘린더 다시 불러오기', en: 'Reload calendar' },
           gcalFallback: { ko: '캘린더가 비어 보이면 앱 안 브라우저가 외부 캘린더 표시를 막은 경우입니다. 위의 "Google 캘린더에서 열기" 버튼으로 직접 열면 일정을 볼 수 있습니다.', en: 'If the calendar looks empty, the in-app browser is blocking the embedded calendar. Use the "Open in Google Calendar" button above to view the events directly.' },
+          geoMeasureTitle: { ko: 'GEO 측정', en: 'GEO Measurement' },
+          geoMeasureNote: { ko: 'AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/4(금) 대표 보고용 기준점이며, 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.', en: 'How often Xconda is mentioned in AI search answers — baseline and latest measurement. This is the baseline for the Dec 4 (Fri) CEO report; after the 10 content pieces are published, the weekly trend will show the effect.' },
+          geoMeasureBase: { ko: '기준점 11/29 · Gemini 1회 <b>0%</b> (0/30)', en: 'Baseline Nov 29 · Gemini 1 run <b>0%</b> (0/30)' },
+          geoMeasureLatest: { ko: '최신 11/30 · Gemini 3회 <b>0%</b> (0/90)', en: 'Latest Nov 30 · Gemini 3 runs <b>0%</b> (0/90)' },
+          geoMeasureChange: { ko: '변화 <b>0%p</b>', en: 'Change <b>0pp</b>' },
+          geoMeasureLatestTitle: { ko: '최신 측정 — 2026-11-30 (Gemini 3회 반복)', en: 'Latest measurement — Nov 30, 2026 (Gemini, 3 runs)' },
+          geoMeasureBaseTitle: { ko: '기준점 — 2026-11-29 (Gemini 1회)', en: 'Baseline — Nov 29, 2026 (Gemini, 1 run)' },
+          geoMeasureEngineTitle: { ko: '엔진별 상태', en: 'Status by engine' },
+          geoMeasureTrendTitle: { ko: '주별 추이', en: 'Weekly trend' },
+          geoMeasureThBrand: { ko: '브랜드', en: 'Brand' },
+          geoMeasureThMentions: { ko: '언급', en: 'Mentions' },
+          geoMeasureThRate: { ko: '언급률', en: 'Mention rate' },
+          geoMeasureThEngine: { ko: '엔진', en: 'Engine' },
+          geoMeasureThStatus: { ko: '상태', en: 'Status' },
+          geoMeasureThDate: { ko: '날짜', en: 'Date' },
+          geoMeasureThCalls: { ko: '호출', en: 'Calls' },
+          geoMeasureThXconda: { ko: '엑스콘다 언급률', en: 'Xconda mention rate' },
+          geoMeasureThChange: { ko: '변화', en: 'Change' },
+          geoMeasureLatestNote: { ko: '90호출 전부 성공, 실패 0건. 3회 모두 0/30으로 편차 0%p, 안정적입니다.', en: 'All 90 calls succeeded, 0 failures. All 3 runs were 0/30 — 0pp spread, stable.' },
+          geoMeasureGeminiStatus: { ko: '측정됨 (11/30, 3회 반복)', en: 'Measured (Nov 30, 3 runs)' },
+          geoMeasureKeyWait: { ko: '미측정 — API 키 대기 중', en: 'Not yet measured — waiting for API key' },
+          geoMeasureMethod: { ko: '측정 방법: 질문 30개 고정 · 4엔진 × 30문항 × 3회 반복 = 360호출/주 · 매주 월요일 09:00 · 지표: 언급률·SoM·출처 인용률·평균 언급 순서.', en: 'Method: 30 questions fixed · 4 engines × 30 questions × 3 runs = 360 calls/week · every Monday 09:00 · metrics: mention rate, SoM, citation rate, average mention rank.' },
+          geoMeasureCaution: { ko: '주의: MHW 30/60/90 KPI 시트의 GEO Score 50.4 / SoM 30.5%와는 측정 방식이 달라 직접 비교하지 않습니다.', en: 'Note: the MHW 30/60/90 KPI sheet’s GEO Score 50.4 / SoM 30.5% uses a different measurement method — do not compare directly.' },
+          geoMeasureReports: { ko: '최신 리포트 파일: 리포트_20261130_0059.html · 리포트_20261129_0146.html — 측정 설계: 02-geo-som-measurement-design, 12/4 보고 초안: 1204_GEO.md', en: 'Latest report files: 리포트_20261130_0059.html · 리포트_20261129_0146.html — measurement design: 02-geo-som-measurement-design, Dec 4 report draft: 1204_GEO.md' },
           calAria: { ko: '2026년 11월 달력', en: 'November 2026 calendar' },
           dowMon: { ko: '월', en: 'Mon' },
           dowTue: { ko: '화', en: 'Tue' },
