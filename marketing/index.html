@@ -109,6 +109,8 @@
       .fold-head .sec-note { margin-bottom: 0; }
       .fold-head p:not(.sec-note) { margin: 10px 0 0; }
       .fold-body { margin-top: 16px; }
+      .week-head td { background: var(--panel-2); font-weight: 800; font-size: 14px; }
+      .fold-body > h3 { font-size: 17px; margin: 24px 0 12px; }
       .quicknav button { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; font: inherit; }
       .quicknav button:hover { border-color: var(--accent); color: var(--accent-strong); }
 
@@ -491,9 +493,7 @@
 
       <nav class="quicknav" aria-label="바로가기">
         <a href="#gcal-h" data-i18n="navCal">캘린더</a>
-        <a href="#geo-sched-h" data-i18n="navGeo">GEO 일정</a>
-        <a href="#press-h" data-i18n="navPress">언론 기사</a>
-        <a href="#fest-h" data-i18n="navFest">페스티벌</a>
+        <a href="#weekly-h" data-i18n="navWeekly">주별 일정</a>
         <a href="#approval-h" data-i18n="navApproval">승인 대기</a>
         <a href="#entry-h" data-i18n="navEntry">게시물 입력</a>
         <a href="#log-h" data-i18n="navLog">대장 Log</a>
@@ -521,7 +521,7 @@
 </section>
 
       <section aria-labelledby="gcal-h">
-<details class="fold">
+<details class="fold" open>
 <summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="gcal-h" data-i18n="gcalTitle">캘린더</h2>
 <p class="sec-note" data-i18n="gcalNote">공개 캘린더입니다 — 로그인하지 않아도 누구나 일정을 볼 수 있습니다. (XCONDA 공용 캘린더 — MHW와 공유됨)</p></span></summary>
 <div class="fold-body">
@@ -548,39 +548,55 @@
 </details>
 </section>
 
-      <section aria-labelledby="geo-sched-h">
+            <section aria-labelledby="weekly-h">
 <details class="fold">
-<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="geo-sched-h" data-i18n="geoSchedTitle">GEO 콘텐츠 10편 게시 일정</h2>
-<p class="sec-note" data-i18n="geoSchedNote">날짜는 각 우선 게시 주의 월요일입니다 — 브리프는 주 단위(12월 2주~1월 4주)만 명시합니다. 담당: 차하나 1편 · 최종현 3편 · 김재환 3편 · 황보민혁 3편. 각 편은 허브 블로그글 2편(Q&amp;A 1편 + 제작기 1편) + 유튜브 3~5분 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p></span></summary>
+<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="weekly-h" data-i18n="weeklyTitle">주별 일정</h2>
+<p class="sec-note" data-i18n="weeklyNote">GEO 콘텐츠 10편 + 언론 기사 2건 + AI 페스티벌을 주 단위로 한곳에 모았습니다. 11/30주부터 1/25주까지. GEO 각 편은 허브 블로그글 2편 + 유튜브 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
+        <p style="background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600;" data-i18n="festWarn">⚠️ 벽체 그래픽의 '500 웰컴 크레딧' 문구는 삭제해야 합니다 — 웰컴 신규 지급은 11/29 대표 결정으로 즉시 중단됐고 재개 승인 전까지 유지됩니다. 수정본을 받고 12/10 세팅 전에 재확인하세요.</p></span></summary>
 <div class="fold-body">
 <div class="table-card">
           <table>
             <thead>
-              <tr><th scope="col">날짜</th><th scope="col">#</th><th scope="col">제목</th><th scope="col">담당</th><th scope="col">우선 게시</th></tr>
+              <tr><th scope="col">날짜</th><th scope="col">일정</th><th scope="col">구분</th><th scope="col">담당</th></tr>
             </thead>
             <tbody>
-              <tr><td>2026-12-07 (월)</td><td>①</td><td>촬영 전에 배우 동선과 카메라 위치를 정한다 — Blocking Board 실전 워크플로우</td><td>차하나 PD</td><td>12월 2주</td></tr>
-              <tr><td>2026-12-07 (월)</td><td>②</td><td>AI 프리비주얼라이제이션(PREVIS)란 무엇인가 — 연출자가 촬영 전에 결정해야 할 7가지</td><td>황보민혁 PD</td><td>12월 2주</td></tr>
-              <tr><td>2026-12-14 (월)</td><td>③</td><td>대본 한 편이 컷별 콘티가 되기까지 — 시나리오→숏리스트→Flex Board 36컷</td><td>최종현 PD</td><td>12월 3주</td></tr>
-              <tr><td>2026-12-14 (월)</td><td>④</td><td>Flex Board로 공간·의상·에셋을 먼저 고정하는 법 — 4편 실제 사례</td><td>최종현 PD</td><td>12월 3주</td></tr>
-              <tr><td>2026-12-21 (월)</td><td>⑤</td><td>컷마다 얼굴이 바뀌지 않게 — 공통 레퍼런스·캐릭터 시트 설계법</td><td>김재환 PD</td><td>12월 4주</td></tr>
-              <tr><td>2027-01-04 (월)</td><td>⑥</td><td>Seedance·Kling·Veo를 한 곳에서 — 모델별 강점과 컷별 선택 기준</td><td>김재환 PD</td><td>1월 1주</td></tr>
-              <tr><td>2027-01-11 (월)</td><td>⑦</td><td>AI 드라마 제작 파이프라인 전체 공정 — 기획→콘티→생성→검수→재생성 (4편 실측)</td><td>김재환 PD</td><td>1월 2주</td></tr>
-              <tr><td>2027-01-11 (월)</td><td>⑧</td><td>사진 한 장으로 360° 가상 세트 — 로케이션 없이 드라마 찍기</td><td>최종현 PD</td><td>1월 2주</td></tr>
-              <tr><td>2027-01-18 (월)</td><td>⑨</td><td>컷 하나만 다시 고치기 — 부분 재생성·구간 연장과 Turn</td><td>황보민혁 PD</td><td>1월 3주</td></tr>
-              <tr><td>2027-01-25 (월)</td><td>⑩</td><td>한국어로 AI 드라마 만들기 — 국내 제작자가 실제로 검색하는 조건</td><td>황보민혁 PD</td><td>1월 4주</td></tr>
+              <tr class="week-head"><td colspan="4">12월 1주 · 11/30(월)~12/6(일)</td></tr>
+              <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자)</td><td>기사</td><td>황보민혁 PD</td></tr>
+              <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치)</td><td>기사</td><td>차하나 PD</td></tr>
+              <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정</td><td>기사</td><td>차하나 PD</td></tr>
+              <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지)</td><td>기사</td><td>대표</td></tr>
+              <tr><td>12/4 (금)</td><td>매체 확정·송출 예약</td><td>기사</td><td>황보민혁 PD</td></tr>
+              <tr class="week-head"><td colspan="4">12월 2주 · 12/7(월)~12/13(일)</td></tr>
+              <tr><td>12/7 (월)</td><td>① 촬영 전에 배우 동선과 카메라 위치를 정한다 — Blocking Board 실전 워크플로우</td><td>GEO</td><td>차하나 PD</td></tr>
+              <tr><td>12/7 (월)</td><td>② AI 프리비주얼라이제이션(PREVIS)란 무엇인가 — 연출자가 촬영 전에 결정해야 할 7가지</td><td>GEO</td><td>황보민혁 PD</td></tr>
+              <tr><td>12/8 (화)</td><td>원고 초안</td><td>기사</td><td>황보민혁 PD</td></tr>
+              <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤)</td><td>기사</td><td>황보민혁 PD</td></tr>
+              <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인</td><td>기사</td><td>차하나 PD</td></tr>
+              <tr><td>12/10 (목) 13:00~20:00</td><td>부스 세팅 (물품 반입 및 세팅) · 20시 이후 불가</td><td>페스티벌</td><td>5명 교대</td></tr>
+              <tr><td>12/11 (금) 10:00~17:00</td><td>부스 운영 1일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
+              <tr><td>12/12 (토)</td><td>대표 컨펌</td><td>기사</td><td>대표</td></tr>
+              <tr><td>12/12 (토) 10:00~17:00</td><td>부스 운영 2일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
+              <tr><td>12/13 (일) 10:00~17:00</td><td>부스 운영 3일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
+              <tr><td>12/13 (일) 17:30~20:00</td><td>부스 철거 · 관람객 퇴장 이후, 20:00 마감</td><td>페스티벌</td><td>5명 교대</td></tr>
+              <tr class="week-head"><td colspan="4">12월 3주 · 12/14(월)~12/20(일)</td></tr>
+              <tr><td>12/14 (월)</td><td>③ 대본 한 편이 컷별 콘티가 되기까지 — 시나리오→숏리스트→Flex Board 36컷</td><td>GEO</td><td>최종현 PD</td></tr>
+              <tr><td>12/14 (월)</td><td>④ Flex Board로 공간·의상·에셋을 먼저 고정하는 법 — 4편 실제 사례</td><td>GEO</td><td>최종현 PD</td></tr>
+              <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후)</td><td>기사</td><td>황보민혁 PD</td></tr>
+              <tr class="week-head"><td colspan="4">12월 4주 · 12/21(월)~12/27(일)</td></tr>
+              <tr><td>12/21 (월)</td><td>⑤ 컷마다 얼굴이 바뀌지 않게 — 공통 레퍼런스·캐릭터 시트 설계법</td><td>GEO</td><td>김재환 PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 1주 · 1/4(월)~1/10(일)</td></tr>
+              <tr><td>1/4 (월)</td><td>⑥ Seedance·Kling·Veo를 한 곳에서 — 모델별 강점과 컷별 선택 기준</td><td>GEO</td><td>김재환 PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 2주 · 1/11(월)~1/17(일)</td></tr>
+              <tr><td>1/11 (월)</td><td>⑦ AI 드라마 제작 파이프라인 전체 공정 — 기획→콘티→생성→검수→재생성 (4편 실측)</td><td>GEO</td><td>김재환 PD</td></tr>
+              <tr><td>1/11 (월)</td><td>⑧ 사진 한 장으로 360° 가상 세트 — 로케이션 없이 드라마 찍기</td><td>GEO</td><td>최종현 PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 3주 · 1/18(월)~1/24(일)</td></tr>
+              <tr><td>1/18 (월)</td><td>⑨ 컷 하나만 다시 고치기 — 부분 재생성·구간 연장과 Turn</td><td>GEO</td><td>황보민혁 PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 4주 · 1/25(월)~1/31(일)</td></tr>
+              <tr><td>1/25 (월)</td><td>⑩ 한국어로 AI 드라마 만들기 — 국내 제작자가 실제로 검색하는 조건</td><td>GEO</td><td>황보민혁 PD</td></tr>
             </tbody>
           </table>
         </div>
-</div>
-</details>
-</section>
-
-      <section aria-labelledby="press-h">
-<details class="fold">
-<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="press-h" data-i18n="pressTitle">12월 언론 기사 2건</h2>
-<p class="sec-note" data-i18n="pressNote">담당: 초안·게재 황보민혁 PD, 팩트체크·공개 범위 확인 차하나 PD, 컨펌 대표. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p></span></summary>
-<div class="fold-body">
+<h3>기사 상세</h3>
 <article class="sched-card">
           <h3>기사 1 — 사업 성과 (플랫폼 소개 + 쇼케이스 통합)</h3>
           <p class="sched-topic">가제: 큐브베리, AI 웹드라마 4편 제작 및 쇼케이스… Xconda 기반 AI 콘텐츠 제작 생태계 확대</p>
@@ -601,7 +617,7 @@
             </table>
           </div>
         </article>
-        <article class="sched-card">
+<article class="sched-card">
           <h3>기사 2 — 기술 성과 (Blocking Board 출시 + 특허)</h3>
           <p class="sched-topic">가제: 큐브베리 Xconda, AI 영상 연출 기술 'Blocking Board' 출시… 관련 특허 출원으로 기술 경쟁력 강화</p>
           <p><strong>핵심 메시지:</strong> 외부 모델을 연결만 하는 플랫폼이 아니라 연출 기술을 직접 개발하고 지식재산권을 확보하는 기술 기업.</p>
@@ -622,35 +638,12 @@
             </table>
           </div>
         </article>
-</div>
-</details>
-</section>
-
-      <section aria-labelledby="fest-h">
-<details class="fold">
-<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="fest-h" data-i18n="festTitle">2026 전국민 AI 페스티벌 — DDP C-02</h2>
-<p class="sec-note" data-i18n="festNote">2026-12-11 (금)~12/13 (일), 동대문디자인플라자(DDP) 아트홀. AI 생활 콘텐츠존 C-02, 3m×3m 기본부스, 전시내용 'AI 활용 웹드라마 제작'. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.</p>
-        <p style="background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600;" data-i18n="festWarn">⚠️ 벽체 그래픽의 '500 웰컴 크레딧' 문구는 삭제해야 합니다 — 웰컴 신규 지급은 11/29 대표 결정으로 즉시 중단됐고 재개 승인 전까지 유지됩니다. 수정본을 받고 12/10 세팅 전에 재확인하세요.</p></span></summary>
-<div class="fold-body">
-<div class="table-card">
-          <table>
-            <thead>
-              <tr><th scope="col">날짜·시간</th><th scope="col">내용</th><th scope="col">비고</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>12/10 (목) 13:00~20:00</td><td>부스 세팅 (물품 반입 및 세팅)</td><td>20시 이후 불가</td></tr>
-              <tr><td>12/11 (금) 10:00~17:00</td><td>부스 운영 1일차</td><td>09:40까지 준비 완료</td></tr>
-              <tr><td>12/12 (토) 10:00~17:00</td><td>부스 운영 2일차</td><td>09:40까지 준비 완료</td></tr>
-              <tr><td>12/13 (일) 10:00~17:00</td><td>부스 운영 3일차</td><td>09:40까지 준비 완료</td></tr>
-              <tr><td>12/13 (일) 17:30~20:00</td><td>부스 철거</td><td>관람객 퇴장 이후, 20:00 마감</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>주최 제공:</strong> 부스 설치·철거, 테이블 1개, 바의자 2개, 전기 1kW(콘센트 2구), 유선 인터넷 1회선.</p>
-        <p><strong>자체 준비:</strong> 시연 장비(노트북·모니터 합계 1kW 이내), 멀티탭·연장선, 유선 LAN 케이블, 시연 콘텐츠 + 오프라인 백업, 명함·리플릿·QR 안내물, 관심 고객 접수 서식.</p>
-        <p><strong>물류:</strong> 차량 5톤 이하·높이 3.5m 이하, 하역장은 하차·상차 약 30분만 주차 가능.</p>
-        <p><strong>인력:</strong> 5명 교대(이진서·황보민혁·최종현·허재구·차하나) — 교대 운영으로 빈 시간 없이 상주. 부스 내 판매 불가, 벽체 내 별도 현수막 금지.</p>
-        <p><strong>진행 상태:</strong> 벽체 그래픽 회신 완료, 최종 부스 이미지는 주최 측에서 아직 안 옴. 액션 플랜(시간·역할·고객 응대)은 12/10 오후 최종 결정.</p>
+<h3>페스티벌 준비</h3>
+<p><strong>주최 제공:</strong> 부스 설치·철거, 테이블 1개, 바의자 2개, 전기 1kW(콘센트 2구), 유선 인터넷 1회선.</p>
+<p><strong>자체 준비:</strong> 시연 장비(노트북·모니터 합계 1kW 이내), 멀티탭·연장선, 유선 LAN 케이블, 시연 콘텐츠 + 오프라인 백업, 명함·리플릿·QR 안내물, 관심 고객 접수 서식.</p>
+<p><strong>물류:</strong> 차량 5톤 이하·높이 3.5m 이하, 하역장은 하차·상차 약 30분만 주차 가능.</p>
+<p><strong>인력:</strong> 5명 교대(이진서·황보민혁·최종현·허재구·차하나) — 교대 운영으로 빈 시간 없이 상주. 부스 내 판매 불가, 벽체 내 별도 현수막 금지.</p>
+<p><strong>진행 상태:</strong> 벽체 그래픽 회신 완료, 최종 부스 이미지는 주최 측에서 아직 안 옴. 액션 플랜(시간·역할·고객 응대)은 12/10 오후 최종 결정.</p>
 </div>
 </details>
 </section>
@@ -1133,6 +1126,7 @@
           navGeo: { ko: 'GEO 일정', en: 'GEO schedule' },
           navPress: { ko: '언론 기사', en: 'Press' },
           navFest: { ko: '페스티벌', en: 'Festival' },
+          navWeekly: { ko: '주별 일정', en: 'Weekly schedule' },
           navApproval: { ko: '승인 대기', en: 'Approval queue' },
           navEntry: { ko: '게시물 입력', en: 'New post' },
           navLog: { ko: '대장 Log', en: 'Post log' },
@@ -1209,6 +1203,8 @@
           gcalTitle: { ko: '캘린더', en: 'Calendar' },
           geoSchedTitle: { ko: 'GEO 콘텐츠 10편 게시 일정', en: 'GEO Content — 10-Piece Publishing Schedule' },
           geoSchedNote: { ko: '날짜는 각 우선 게시 주의 월요일입니다 — 브리프는 주 단위(12월 2주~1월 4주)만 명시합니다. 담당: 차하나 1편 · 최종현 3편 · 김재환 3편 · 황보민혁 3편. 각 편은 허브 블로그글 2편(Q&A 1편 + 제작기 1편) + 유튜브 3~5분 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.', en: 'Dates are the Monday of each priority week — the brief lists weeks only (Dec week 2 – Jan week 4). Owners: Hana Cha 1 · Jonghyun Choi 3 · Jaehwan Kim 3 · Minhyuck Hwangbo 3. Each piece is 2 hub blog posts (1 Q&A + 1 production story) + 1 YouTube demo (3–5 min). The same dates are on the shared XCONDA calendar.' },
+          weeklyTitle: { ko: '주별 일정', en: 'Weekly schedule' },
+          weeklyNote: { ko: 'GEO 콘텐츠 10편 + 언론 기사 2건 + AI 페스티벌을 주 단위로 한곳에 모았습니다. 11/30주부터 1/25주까지. GEO 각 편은 허브 블로그글 2편 + 유튜브 시연 1편입니다. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.', en: 'GEO content (10), press articles (2) and the AI festival in one weekly view, Nov 30 week to Jan 25 week. Each GEO piece is two Hub blog posts plus one YouTube demo. The same events are in the shared XCONDA calendar.' },
           pressTitle: { ko: '12월 언론 기사 2건', en: 'December Press — 2 Articles' },
           pressNote: { ko: '담당: 초안·게재 황보민혁 PD, 팩트체크·공개 범위 확인 차하나 PD, 컨펌 대표. 같은 일정이 XCONDA 공용 캘린더에도 등록돼 있습니다.', en: 'Owners: draft and placement Minhyuck Hwangbo, fact-check and disclosure scope Hana Cha, approval CEO. The same dates are on the shared XCONDA calendar.' },
           festTitle: { ko: '2026 전국민 AI 페스티벌 — DDP C-02', en: '2026 National AI Festival — DDP C-02' },
