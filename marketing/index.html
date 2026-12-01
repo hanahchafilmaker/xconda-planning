@@ -6,6 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>XCONDA 마케팅 운영 대시보드</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.5/dist/css/tabler.min.css">
+    <style>
+      :root{--tblr-font-sans-serif:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--tblr-body-font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+      .geo-chart-card{margin:16px 0}
+      @media (prefers-color-scheme: dark){.geo-chart-card{background:#141416;border-color:#2a2a2e}.geo-chart-card .card-title{color:#f3f3f1}}
+    </style>
     <style>
       :root {
         --bg: #f6f6f4;
@@ -52,8 +58,8 @@
         background: var(--bg);
         color: var(--text);
         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 15px;
-        line-height: 1.55;
+        font-size: 16px;
+        line-height: 1.7;
       }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       a { color: var(--accent-strong); }
@@ -95,7 +101,7 @@
       section { scroll-margin-top: 12px; }
 
       /* Sections */
-      section { margin-top: 38px; }
+      section { margin-top: 48px; }
       h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.01em; }
       .sec-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
       /* Collapsible sections */
@@ -486,7 +492,7 @@
         <div class="statusline" aria-label="현황 요약" data-i18n-aria="statusAria">
           <span class="stat" data-i18n="statCampaigns">캠페인 <b>3건</b> 확정</span>
           <span class="stat" data-i18n="statChannels">채널 <b>12개</b></span>
-          <span class="stat" data-i18n="statScheduled">예정 게시물 <b>1건</b> · 11/15</span>
+          <span class="stat" data-i18n="statScheduled">GEO 측정 · Gemini <b>0%</b> (11/30)</span>
           <span class="stat" data-i18n="statLog">대장 기록 <b>1건</b> <span class="tag">예시</span></span>
         </div>
       </header>
@@ -505,7 +511,7 @@
       <section aria-labelledby="howto-h">
 <details class="fold">
 <summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="howto-h" data-i18n="howtoTitle">사용법</h2>
-<p class="sec-note" data-i18n="howtoNote">게시 링크를 만들 때 지키는 7가지 규칙입니다.</p></span></summary>
+<p class="sec-note" data-i18n="howtoNote">게시 링크를 만들 때 지키는 10가지 규칙입니다.</p></span></summary>
 <div class="fold-body">
 <div class="howto">
           <div class="how-card"><span class="how-num">1</span><p data-i18n="how1">노란 칸(게시일 · 채널 · 캠페인 · content · 도착 URL)만 입력합니다. 채널과 캠페인은 목록에서 고릅니다.</p></div>
@@ -515,6 +521,9 @@
           <div class="how-card"><span class="how-num">5</span><p data-i18n="how5">도착 URL은 <code>www.xconda.ai</code> 또는 <code>hub.xconda.ai/en/…</code> 중 한 도메인만 씁니다. # 뒤에 UTM을 붙이지 않고, 허브 내부 링크에는 UTM을 쓰지 않습니다.</p></div>
           <div class="how-card"><span class="how-num">6</span><p data-i18n="how6">개별 게시물은 사전 승인이 필요 없습니다. 큐브베리가 주 1회 대장을 확인합니다.</p></div>
           <div class="how-card"><span class="how-num">7</span><p data-i18n="how7">잘못 게시된 링크는 지우지 말고 그대로 두고, 바로 아래 줄에 고친 링크를 새로 적습니다.</p></div>
+          <div class="how-card"><span class="how-num">8</span><p data-i18n="linkRule1">허브 글 안의 제품·가격·가입 링크는 www.xconda.ai로 겁니다. 허브 글끼리의 링크는 자유롭게 겁니다.</p></div>
+          <div class="how-card"><span class="how-num">9</span><p data-i18n="linkRule2">SNS·커뮤니티 글은 www 또는 해당 허브 글에 UTM을 붙여 링크합니다.</p></div>
+          <div class="how-card"><span class="how-num">10</span><p data-i18n="linkRule3">게시된 허브 글 주소는 Notion의 Hub URL 칸에 채워 드립니다.</p></div>
         </div>
         <p class="note-bar" data-i18n="utmTermNote">유료 검색 광고(utm_term)는 처리 방식이 정해지면 칸을 추가할 예정입니다.</p>
 </div>
@@ -524,7 +533,8 @@
       <section aria-labelledby="gcal-h">
 <details class="fold" open>
 <summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="gcal-h" data-i18n="gcalTitle">캘린더</h2>
-<p class="sec-note" data-i18n="gcalNote">공개 캘린더입니다 — 로그인하지 않아도 누구나 일정을 볼 수 있습니다. (XCONDA 공용 캘린더 — MHW와 공유됨)</p></span></summary>
+<p class="sec-note" data-i18n="gcalNote">공개 캘린더입니다 — 로그인하지 않아도 누구나 일정을 볼 수 있습니다. (XCONDA 공용 캘린더 — MHW와 공유됨)</p>
+<p class="sec-note">일정은 한글·영문 병기로 표시됩니다. / Events are shown in Korean and English.</p></span></summary>
 <div class="fold-body">
 <div class="gcal-actions">
           <a class="gcal-open" href="https://calendar.google.com/calendar/embed?src=7049e01655e7c893b7685a6c0b493fe7224186f9feab77908a284726fb7ce03d%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener" data-i18n="gcalOpen">Google 캘린더에서 열기 ↗</a>
@@ -552,7 +562,7 @@
       <section aria-labelledby="geoMeasure-h">
 <details class="fold" open>
 <summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="geoMeasure-h" data-i18n="geoMeasureTitle">GEO 측정</h2>
-<p class="sec-note" data-i18n="geoMeasureNote">AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/4(금) 대표 보고용 기준점이며, 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.</p></span></summary>
+<p class="sec-note" data-i18n="geoMeasureNote">AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/1 중간 현황 보고를 제출했고, 12/4(금) 대표 정식 보고 예정입니다. 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.</p></span></summary>
 <div class="fold-body">
 <div class="statusline" aria-label="GEO 기준점과 최신 측정">
           <span class="stat" data-i18n="geoMeasureBase">기준점 11/29 · Gemini 1회 <b>0%</b> (0/30)</span>
@@ -563,32 +573,33 @@
 <div class="table-card">
           <table>
             <thead>
-              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th></tr>
+              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th><th scope="col">SoM</th><th scope="col">출처 인용률 / Citation rate</th><th scope="col">평균 언급 순서 / Avg mention rank</th></tr>
             </thead>
             <tbody>
-              <tr><td><b>Xconda</b></td><td>0/90</td><td><b>0%</b></td></tr>
-              <tr><td>Runway</td><td>55/90</td><td>61.1%</td></tr>
-              <tr><td>LTX Studio</td><td>18/90</td><td>20.0%</td></tr>
-              <tr><td>Higgsfield</td><td>8/90</td><td>8.9%</td></tr>
-              <tr><td>Krea</td><td>5/90</td><td>5.6%</td></tr>
-              <tr><td>Freepik</td><td>2/90</td><td>2.2%</td></tr>
+              <tr><td><b>Xconda</b></td><td>0/90</td><td><b>0%</b></td><td>0.0%</td><td>0 (0%)</td><td>—</td></tr>
+              <tr><td>Runway</td><td>55/90</td><td>61.1%</td><td>62.5%</td><td>1 (1.1%)</td><td>1.1</td></tr>
+              <tr><td>LTX Studio</td><td>18/90</td><td>20.0%</td><td>20.5%</td><td>0 (0%)</td><td>1.1</td></tr>
+              <tr><td>Higgsfield</td><td>8/90</td><td>8.9%</td><td>9.1%</td><td>7 (7.8%)</td><td>1.8</td></tr>
+              <tr><td>Krea</td><td>5/90</td><td>5.6%</td><td>5.7%</td><td>0 (0%)</td><td>2.0</td></tr>
+              <tr><td>Freepik</td><td>2/90</td><td>2.2%</td><td>2.3%</td><td>0 (0%)</td><td>2.5</td></tr>
             </tbody>
           </table>
         </div>
 <p class="note-bar" data-i18n="geoMeasureLatestNote">90호출 전부 성공, 실패 0건. 3회 모두 0/30으로 편차 0%p, 안정적입니다.</p>
+<div class="card geo-chart-card"><div class="card-header"><h3 class="card-title">경쟁사 언급률 — 11/30 vs 11/29 / Competitor mention rates</h3></div><div class="card-body"><div id="geoChartBars" style="height:340px" role="img" aria-label="경쟁사 언급률 막대 차트: 11월 30일 Runway 61.1%, LTX 20.0%, Higgsfield 8.9%, Krea 5.6%, Freepik 2.2%, Xconda 0%"></div></div></div>
 <h3 data-i18n="geoMeasureBaseTitle">기준점 — 2026-11-29 (Gemini 1회)</h3>
 <div class="table-card">
           <table>
             <thead>
-              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th></tr>
+              <tr><th scope="col" data-i18n="geoMeasureThBrand">브랜드</th><th scope="col" data-i18n="geoMeasureThMentions">언급</th><th scope="col" data-i18n="geoMeasureThRate">언급률</th><th scope="col">SoM</th><th scope="col">출처 인용률 / Citation rate</th><th scope="col">평균 언급 순서 / Avg mention rank</th></tr>
             </thead>
             <tbody>
-              <tr><td><b>Xconda</b></td><td>0/30</td><td><b>0%</b></td></tr>
-              <tr><td>Runway</td><td>—</td><td>63.3%</td></tr>
-              <tr><td>LTX Studio</td><td>—</td><td>20.0%</td></tr>
-              <tr><td>Higgsfield</td><td>—</td><td>13.3%</td></tr>
-              <tr><td>Krea</td><td>—</td><td>10.0%</td></tr>
-              <tr><td>Freepik</td><td>—</td><td>3.3%</td></tr>
+              <tr><td><b>Xconda</b></td><td>0/30</td><td><b>0%</b></td><td>0.0%</td><td>0 (0%)</td><td>—</td></tr>
+              <tr><td>Runway</td><td>19/30</td><td>63.3%</td><td>57.6%</td><td>0 (0%)</td><td>1.3</td></tr>
+              <tr><td>LTX Studio</td><td>6/30</td><td>20.0%</td><td>18.2%</td><td>0 (0%)</td><td>1.2</td></tr>
+              <tr><td>Higgsfield</td><td>4/30</td><td>13.3%</td><td>12.1%</td><td>4 (13.3%)</td><td>1.8</td></tr>
+              <tr><td>Krea</td><td>3/30</td><td>10.0%</td><td>9.1%</td><td>0 (0%)</td><td>1.3</td></tr>
+              <tr><td>Freepik</td><td>1/30</td><td>3.3%</td><td>3.0%</td><td>0 (0%)</td><td>1.0</td></tr>
             </tbody>
           </table>
         </div>
@@ -606,6 +617,21 @@
             </tbody>
           </table>
         </div>
+<h3>엔진별 측정 결과 / Results by engine</h3>
+<div class="table-card">
+          <table>
+            <thead>
+              <tr><th scope="col">엔진 / Engine</th><th scope="col">상태 / Status</th><th scope="col">호출 / Calls</th><th scope="col">엑스콘다 언급률 / Xconda mention rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gemini</td><td>측정됨 (11/30, 3회 반복) / Measured (Nov 30, 3 runs)</td><td>90</td><td><b>0%</b> (0/90)</td></tr>
+              <tr><td>ChatGPT</td><td>미측정 — API 키 대기 중 / Not yet measured — waiting for API key</td><td>—</td><td>—</td></tr>
+              <tr><td>Perplexity</td><td>미측정 — API 키 대기 중 / Not yet measured — waiting for API key</td><td>—</td><td>—</td></tr>
+              <tr><td>Claude</td><td>연결 완료 (12/1, 1문항 호출 검증됨) — 정식 측정 대기 / Connected (Dec 1, 1-question call verified) — full measurement pending</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+<p class="note-bar">4개 엔진을 모두 돌리면 주 360호출입니다. / Running all 4 engines is 360 calls/week.</p>
 <h3 data-i18n="geoMeasureTrendTitle">주별 추이</h3>
 <div class="table-card">
           <table>
@@ -615,11 +641,24 @@
             <tbody>
               <tr><td>11/29</td><td>30</td><td><b>0%</b></td><td>—</td></tr>
               <tr><td>11/30</td><td>90</td><td><b>0%</b></td><td>0%p</td></tr>
+              <tr><td>12/7</td><td>360 (예정 / planned)</td><td><b>—</b></td><td>—</td></tr>
             </tbody>
           </table>
         </div>
+<p class="note-bar">12/7(월) 09:00 주간 측정 예정 — 4엔진 × 30문항 × 3회. 측정 시점이 2개라 아직 추세 방향을 말하기는 이릅니다. / Next weekly measurement Mon Dec 7, 09:00 — 4 engines × 30 questions × 3 runs. Two time points are too few to call a direction.</p>
+<div class="card geo-chart-card"><div class="card-header"><h3 class="card-title">주별 추이 — 엑스콘다·Runway 언급률 / Weekly trend</h3></div><div class="card-body"><div id="geoChartTrend" style="height:280px" role="img" aria-label="주별 추이 꺾은선 차트: 엑스콘다 11/29 0%, 11/30 0%; Runway 11/29 63.3%, 11/30 61.1%"></div></div></div>
+<h3>아직 남은 일 / Still pending</h3>
+<ul>
+  <li>OpenAI·Perplexity API 키 미발급 (Gemini 키 있음, Claude 12/1 연결 완료·1문항 검증됨) / OpenAI &amp; Perplexity API keys not yet issued (Gemini key available; Claude connected Dec 1, 1-question call verified)</li>
+  <li>월 예산 상한 미합의 / Monthly budget cap not agreed</li>
+  <li>0% 기준점 재측정 미실행 (동일 조건 ×3 + 브랜드 인식 대조 문항) / 0% baseline re-test not yet run (same conditions ×3 + brand-recognition control questions)</li>
+  <li>12/2 측정 v2 1차 실행 — Gemini+Claude로 가능, ChatGPT·Perplexity 2종 대기 / Dec 2 measurement v2 first run — possible with Gemini+Claude; ChatGPT &amp; Perplexity keys still pending</li>
+  <li>Hub Q&amp;A 초안 30건 완료이나 Notion 동기화 12회 연속 실패로 게시 병목 / Hub Q&amp;A 30 drafts done, but Notion sync failed 12 times in a row — publishing bottleneck</li>
+  <li>콘텐츠 10편 배정 최종: 차하나 1편(① 직접 집필) / 최종현 3편 / 김재환 3편 / 황보민혁 3편 — 12/7주부터 발행. 원본 1204_GEO.md 2장은 변경 전 배정(① 최종현, 차하나 0) 그대로라 12/4 전 정정 필요. / Content 10 pieces: Cha Hana 1 (①, writes it herself) / Choi Jong-hyun 3 / Kim Jae-hwan 3 / Hwangbo Minhyuck 3 — publishing from the week of Dec 7. Source 1204_GEO.md ch. 2 still shows the pre-change assignment (① Jong-hyun, Cha 0) — correct before Dec 4.</li>
+</ul>
 <p class="note-bar" data-i18n="geoMeasureMethod">측정 방법: 질문 30개 고정 · 4엔진 × 30문항 × 3회 반복 = 360호출/주 · 매주 월요일 09:00 · 지표: 언급률·SoM·출처 인용률·평균 언급 순서.</p>
 <p class="note-bar" data-i18n="geoMeasureCaution">주의: MHW 30/60/90 KPI 시트의 GEO Score 50.4 / SoM 30.5%와는 측정 방식이 달라 직접 비교하지 않습니다.</p>
+<p class="note-bar">측정 실행은 지금 수동입니다 (geo_som.py 직접 실행). 매주 월요일 09:00은 계획된 정기 측정이고, 대시보드에 "지금 측정" 버튼은 없습니다. / Test runs are manual today (run geo_som.py directly). The Monday 09:00 run is the planned weekly schedule; there is no "run test now" button on this dashboard.</p>
 <p data-i18n="geoMeasureReports">최신 리포트 파일: 리포트_20261130_0059.html · 리포트_20261129_0146.html — 측정 설계: 02-geo-som-measurement-design, 12/4 보고 초안: 1204_GEO.md</p>
 </div>
 </details>
@@ -637,39 +676,39 @@
               <tr><th scope="col">날짜</th><th scope="col">일정</th><th scope="col">구분</th><th scope="col">담당</th></tr>
             </thead>
             <tbody>
-              <tr class="week-head"><td colspan="4">12월 1주 · 11/30(월)~12/6(일)</td></tr>
-              <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자)</td><td>기사</td><td>황보민혁 PD</td></tr>
-              <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치)</td><td>기사</td><td>차하나 PD</td></tr>
-              <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정</td><td>기사</td><td>차하나 PD</td></tr>
-              <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지)</td><td>기사</td><td>대표</td></tr>
-              <tr><td>12/4 (금)</td><td>매체 확정·송출 예약</td><td>기사</td><td>황보민혁 PD</td></tr>
-              <tr class="week-head"><td colspan="4">12월 2주 · 12/7(월)~12/13(일)</td></tr>
-              <tr><td>12/7 (월)</td><td>① 촬영 전에 배우 동선과 카메라 위치를 정한다 — Blocking Board 실전 워크플로우</td><td>GEO</td><td>차하나 PD</td></tr>
-              <tr><td>12/7 (월)</td><td>② AI 프리비주얼라이제이션(PREVIS)란 무엇인가 — 연출자가 촬영 전에 결정해야 할 7가지</td><td>GEO</td><td>황보민혁 PD</td></tr>
-              <tr><td>12/8 (화)</td><td>원고 초안</td><td>기사</td><td>황보민혁 PD</td></tr>
-              <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤)</td><td>기사</td><td>황보민혁 PD</td></tr>
-              <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인</td><td>기사</td><td>차하나 PD</td></tr>
-              <tr><td>12/10 (목) 13:00~20:00</td><td>부스 세팅 (물품 반입 및 세팅) · 20시 이후 불가</td><td>페스티벌</td><td>5명 교대</td></tr>
-              <tr><td>12/11 (금) 10:00~17:00</td><td>부스 운영 1일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
-              <tr><td>12/12 (토)</td><td>대표 컨펌</td><td>기사</td><td>대표</td></tr>
-              <tr><td>12/12 (토) 10:00~17:00</td><td>부스 운영 2일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
-              <tr><td>12/13 (일) 10:00~17:00</td><td>부스 운영 3일차 · 09:40까지 준비 완료</td><td>페스티벌</td><td>5명 교대</td></tr>
-              <tr><td>12/13 (일) 17:30~20:00</td><td>부스 철거 · 관람객 퇴장 이후, 20:00 마감</td><td>페스티벌</td><td>5명 교대</td></tr>
-              <tr class="week-head"><td colspan="4">12월 3주 · 12/14(월)~12/20(일)</td></tr>
-              <tr><td>12/14 (월)</td><td>③ 대본 한 편이 컷별 콘티가 되기까지 — 시나리오→숏리스트→Flex Board 36컷</td><td>GEO</td><td>최종현 PD</td></tr>
-              <tr><td>12/14 (월)</td><td>④ Flex Board로 공간·의상·에셋을 먼저 고정하는 법 — 4편 실제 사례</td><td>GEO</td><td>최종현 PD</td></tr>
-              <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후)</td><td>기사</td><td>황보민혁 PD</td></tr>
-              <tr class="week-head"><td colspan="4">12월 4주 · 12/21(월)~12/27(일)</td></tr>
-              <tr><td>12/21 (월)</td><td>⑤ 컷마다 얼굴이 바뀌지 않게 — 공통 레퍼런스·캐릭터 시트 설계법</td><td>GEO</td><td>김재환 PD</td></tr>
-              <tr class="week-head"><td colspan="4">1월 1주 · 1/4(월)~1/10(일)</td></tr>
-              <tr><td>1/4 (월)</td><td>⑥ Seedance·Kling·Veo를 한 곳에서 — 모델별 강점과 컷별 선택 기준</td><td>GEO</td><td>김재환 PD</td></tr>
-              <tr class="week-head"><td colspan="4">1월 2주 · 1/11(월)~1/17(일)</td></tr>
-              <tr><td>1/11 (월)</td><td>⑦ AI 드라마 제작 파이프라인 전체 공정 — 기획→콘티→생성→검수→재생성 (4편 실측)</td><td>GEO</td><td>김재환 PD</td></tr>
-              <tr><td>1/11 (월)</td><td>⑧ 사진 한 장으로 360° 가상 세트 — 로케이션 없이 드라마 찍기</td><td>GEO</td><td>최종현 PD</td></tr>
-              <tr class="week-head"><td colspan="4">1월 3주 · 1/18(월)~1/24(일)</td></tr>
-              <tr><td>1/18 (월)</td><td>⑨ 컷 하나만 다시 고치기 — 부분 재생성·구간 연장과 Turn</td><td>GEO</td><td>황보민혁 PD</td></tr>
-              <tr class="week-head"><td colspan="4">1월 4주 · 1/25(월)~1/31(일)</td></tr>
-              <tr><td>1/25 (월)</td><td>⑩ 한국어로 AI 드라마 만들기 — 국내 제작자가 실제로 검색하는 조건</td><td>GEO</td><td>황보민혁 PD</td></tr>
+              <tr class="week-head"><td colspan="4">12월 1주 · 11/30(월)~12/6(일) / Dec Week 1 · Nov 30 (Mon)–Dec 6 (Sun)</td></tr>
+              <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자) / Draft (1,200–1,500 chars)</td><td>기사 / Article</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치) / Fact-check (works, directors, org names, dates, figures)</td><td>기사 / Article</td><td>차하나 PD / Cha Hana PD</td></tr>
+              <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정 / Patent gazette check + release date confirmation</td><td>기사 / Article</td><td>차하나 PD / Cha Hana PD</td></tr>
+              <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지) / CEO approval (copy, quotes, images)</td><td>기사 / Article</td><td>대표 / CEO</td></tr>
+              <tr><td>12/4 (금)</td><td>매체 확정·송출 예약 / Outlet confirmation & distribution booking</td><td>기사 / Article</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr class="week-head"><td colspan="4">12월 2주 · 12/7(월)~12/13(일) / Dec Week 2 · Dec 7 (Mon)–Dec 13 (Sun)</td></tr>
+              <tr><td>12/7 (월)</td><td>① 촬영 전에 배우 동선과 카메라 위치를 정한다 — Blocking Board 실전 워크플로우 / ① Decide actor blocking & camera positions before shooting — Blocking Board hands-on workflow</td><td>GEO</td><td>차하나 PD / Cha Hana PD</td></tr>
+              <tr><td>12/7 (월)</td><td>② AI 프리비주얼라이제이션(PREVIS)란 무엇인가 — 연출자가 촬영 전에 결정해야 할 7가지 / ② What is AI previsualization (PREVIS)? — 7 decisions a director makes before shooting</td><td>GEO</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr><td>12/8 (화)</td><td>원고 초안 / Draft</td><td>기사 / Article</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤) / Publication (timed to DDP booth opening Dec 11)</td><td>기사 / Article</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인 / Patent attorney & CEO disclosure scope check</td><td>기사 / Article</td><td>차하나 PD / Cha Hana PD</td></tr>
+              <tr><td>12/10 (목) 13:00~20:00</td><td>부스 세팅 (물품 반입 및 세팅) · 20시 이후 불가 / Booth setup (load-in & setup) · no entry after 20:00</td><td>페스티벌 / Festival</td><td>5명 교대 / 5-person rotation</td></tr>
+              <tr><td>12/11 (금) 10:00~17:00</td><td>부스 운영 1일차 · 09:40까지 준비 완료 / Booth day 1 · setup complete by 09:40</td><td>페스티벌 / Festival</td><td>5명 교대 / 5-person rotation</td></tr>
+              <tr><td>12/12 (토)</td><td>대표 컨펌 / CEO approval</td><td>기사 / Article</td><td>대표 / CEO</td></tr>
+              <tr><td>12/12 (토) 10:00~17:00</td><td>부스 운영 2일차 · 09:40까지 준비 완료 / Booth day 2 · setup complete by 09:40</td><td>페스티벌 / Festival</td><td>5명 교대 / 5-person rotation</td></tr>
+              <tr><td>12/13 (일) 10:00~17:00</td><td>부스 운영 3일차 · 09:40까지 준비 완료 / Booth day 3 · setup complete by 09:40</td><td>페스티벌 / Festival</td><td>5명 교대 / 5-person rotation</td></tr>
+              <tr><td>12/13 (일) 17:30~20:00</td><td>부스 철거 · 관람객 퇴장 이후, 20:00 마감 / Booth teardown · after visitors leave, done by 20:00</td><td>페스티벌 / Festival</td><td>5명 교대 / 5-person rotation</td></tr>
+              <tr class="week-head"><td colspan="4">12월 3주 · 12/14(월)~12/20(일) / Dec Week 3 · Dec 14 (Mon)–Dec 20 (Sun)</td></tr>
+              <tr><td>12/14 (월)</td><td>③ 대본 한 편이 컷별 콘티가 되기까지 — 시나리오→숏리스트→Flex Board 36컷 / ③ From script to shot-by-shot boards — scenario to shot list: Flex Board in 36 cuts</td><td>GEO</td><td>최종현 PD / Choi Jong-hyun PD</td></tr>
+              <tr><td>12/14 (월)</td><td>④ Flex Board로 공간·의상·에셋을 먼저 고정하는 법 — 4편 실제 사례 / ④ Locking space, costume & assets first with Flex Board — 4 real cases</td><td>GEO</td><td>최종현 PD / Choi Jong-hyun PD</td></tr>
+              <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후) / Publication (around KBS Academy opening Dec 17)</td><td>기사 / Article</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr class="week-head"><td colspan="4">12월 4주 · 12/21(월)~12/27(일) / Dec Week 4 · Dec 21 (Mon)–Dec 27 (Sun)</td></tr>
+              <tr><td>12/21 (월)</td><td>⑤ 컷마다 얼굴이 바뀌지 않게 — 공통 레퍼런스·캐릭터 시트 설계법 / ⑤ Keep faces consistent across cuts — shared references & character sheet design</td><td>GEO</td><td>김재환 PD / Kim Jae-hwan PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 1주 · 1/4(월)~1/10(일) / Jan Week 1 · Jan 4 (Mon)–Jan 10 (Sun)</td></tr>
+              <tr><td>1/4 (월)</td><td>⑥ Seedance·Kling·Veo를 한 곳에서 — 모델별 강점과 컷별 선택 기준 / ⑥ Seedance, Kling & Veo in one place — each model’s strengths & per-cut selection</td><td>GEO</td><td>김재환 PD / Kim Jae-hwan PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 2주 · 1/11(월)~1/17(일) / Jan Week 2 · Jan 11 (Mon)–Jan 17 (Sun)</td></tr>
+              <tr><td>1/11 (월)</td><td>⑦ AI 드라마 제작 파이프라인 전체 공정 — 기획→콘티→생성→검수→재생성 (4편 실측) / ⑦ Full AI drama production pipeline — planning to boards to generation to review to regeneration (measured on 4 titles)</td><td>GEO</td><td>김재환 PD / Kim Jae-hwan PD</td></tr>
+              <tr><td>1/11 (월)</td><td>⑧ 사진 한 장으로 360° 가상 세트 — 로케이션 없이 드라마 찍기 / ⑧ A 360° virtual set from one photo — shooting drama without locations</td><td>GEO</td><td>최종현 PD / Choi Jong-hyun PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 3주 · 1/18(월)~1/24(일) / Jan Week 3 · Jan 18 (Mon)–Jan 24 (Sun)</td></tr>
+              <tr><td>1/18 (월)</td><td>⑨ 컷 하나만 다시 고치기 — 부분 재생성·구간 연장과 Turn / ⑨ Fix just one cut — partial regeneration, extension & Turn</td><td>GEO</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+              <tr class="week-head"><td colspan="4">1월 4주 · 1/25(월)~1/31(일) / Jan Week 4 · Jan 25 (Mon)–Jan 31 (Sun)</td></tr>
+              <tr><td>1/25 (월)</td><td>⑩ 한국어로 AI 드라마 만들기 — 국내 제작자가 실제로 검색하는 조건 / ⑩ Making AI drama in Korean — what Korean creators actually search for</td><td>GEO</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
             </tbody>
           </table>
         </div>
@@ -685,11 +724,11 @@
                 <tr><th scope="col">날짜</th><th scope="col">할 일</th><th scope="col">담당</th></tr>
               </thead>
               <tbody>
-                <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자)</td><td>황보민혁 PD</td></tr>
-                <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치)</td><td>차하나 PD</td></tr>
-                <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지)</td><td>대표</td></tr>
-                <tr><td>12/4 (금)</td><td>매체 확정·송출 예약</td><td>황보민혁 PD</td></tr>
-                <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤)</td><td>황보민혁 PD</td></tr>
+                <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자) / Draft (1,200–1,500 chars)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+                <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치) / Fact-check (works, directors, org names, dates, figures)</td><td>차하나 PD / Cha Hana PD</td></tr>
+                <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지) / CEO approval (copy, quotes, images)</td><td>대표 / CEO</td></tr>
+                <tr><td>12/4 (금)</td><td>매체 확정·송출 예약 / Outlet confirmation & distribution booking</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+                <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤) / Publication (timed to DDP booth opening Dec 11)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
               </tbody>
             </table>
           </div>
@@ -706,11 +745,11 @@
                 <tr><th scope="col">날짜</th><th scope="col">할 일</th><th scope="col">담당</th></tr>
               </thead>
               <tbody>
-                <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정</td><td>차하나 PD</td></tr>
-                <tr><td>12/8 (화)</td><td>원고 초안</td><td>황보민혁 PD</td></tr>
-                <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인</td><td>차하나 PD</td></tr>
-                <tr><td>12/12 (토)</td><td>대표 컨펌</td><td>대표</td></tr>
-                <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후)</td><td>황보민혁 PD</td></tr>
+                <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정 / Patent gazette check + release date confirmation</td><td>차하나 PD / Cha Hana PD</td></tr>
+                <tr><td>12/8 (화)</td><td>원고 초안 / Draft</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
+                <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인 / Patent attorney & CEO disclosure scope check</td><td>차하나 PD / Cha Hana PD</td></tr>
+                <tr><td>12/12 (토)</td><td>대표 컨펌 / CEO approval</td><td>대표 / CEO</td></tr>
+                <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후) / Publication (around KBS Academy opening Dec 17)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
               </tbody>
             </table>
           </div>
@@ -916,38 +955,6 @@
           <div class="def-item"><span class="k" data-i18n="accessCaseKey">사례</span><p data-i18n="accessCase">KBS 다큐부터 영문 사례를 준비 중입니다.</p></div>
           <div class="def-item"><span class="k" data-i18n="accessPriceKey">가격</span><p data-i18n="accessPrice">팩트시트가 기준입니다. 구독 요금제는 v3_final(2026-11-20)로 확정됐지만 아직 발표 전이고, Stripe는 일시 중지 중입니다 — 사용자에게 안내하지 마세요.</p></div>
         </div>
-</div>
-</details>
-</section>
-
-      <section aria-labelledby="linkrules-h">
-<details class="fold">
-<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="linkrules-h" data-i18n="linkRulesTitle">링크 기준</h2>
-<p class="sec-note" data-i18n="linkRulesNote">허브 글과 SNS·커뮤니티 글에서 링크를 거는 기준입니다 (차하나 PD, 2026-11-13).</p></span></summary>
-<div class="fold-body">
-<div class="howto">
-          <div class="how-card"><span class="how-num">1</span><p data-i18n="linkRule1">허브 글 안의 제품·가격·가입 링크는 www.xconda.ai로 겁니다. 허브 글끼리의 링크는 자유롭게 겁니다.</p></div>
-          <div class="how-card"><span class="how-num">2</span><p data-i18n="linkRule2">SNS·커뮤니티 글은 www 또는 해당 허브 글에 UTM을 붙여 링크합니다.</p></div>
-          <div class="how-card"><span class="how-num">3</span><p data-i18n="linkRule3">게시된 허브 글 주소는 Notion의 Hub URL 칸에 채워 드립니다.</p></div>
-        </div>
-</div>
-</details>
-</section>
-
-      <section aria-labelledby="recent-h">
-<details class="fold">
-<summary class="fold-head"><span class="fold-chev" aria-hidden="true">▸</span><span class="fold-titles"><h2 id="recent-h" data-i18n="recentTitle">최근 게시물</h2>
-<p class="sec-note" data-i18n="recentNote">최근에 올라간 홍보 게시물입니다.</p></span></summary>
-<div class="fold-body">
-<article class="post-card">
-          <h3 data-i18n="recentPostTitle">Seedream 5.5 출시 및 40% 할인 홍보 배너 업로드 완료</h3>
-          <p class="post-meta" data-i18n="recentPostMeta">2026-11-13 · 차하나 PD 공유 · 필요하면 배너 원본 소스나 추가 자료를 요청할 수 있습니다.</p>
-          <div class="post-links">
-            <div><span class="pl-label">Instagram</span><a href="https://www.instagram.com/p/DfnvzDClgKb/" target="_blank" rel="noopener">https://www.instagram.com/p/DfnvzDClgKb/</a></div>
-            <div><span class="pl-label">X</span><a href="https://x.com/xconda_ai/status/2120671882332500455" target="_blank" rel="noopener">https://x.com/xconda_ai/status/2120671882332500455</a></div>
-          </div>
-          <p class="post-meta" style="margin:12px 0 0;" data-i18n="recentXNote">X 게시물은 한국 X 계정 @xconda_ai(사용 중)에서 게시됐습니다.</p>
-        </article>
 </div>
 </details>
 </section>
@@ -1182,7 +1189,7 @@
 </section>
 
       <footer>
-        <p data-i18n="footerDate">기준일 2026-11-13 · UTM 규칙 v1.0 (2026-11-13 확정)</p>
+        <p data-i18n="footerDate">기준일 2026-12-01 · UTM 규칙 v1.0 (2026-11-13 확정)</p>
         <p><span data-i18n="footerSheetLabel">원본 시트:</span> <a href="https://docs.google.com/spreadsheets/d/1XKUuIWapeVTnmbXXkqZKfsTAxmcLGahaxJ6EE3TmUWg/edit?gid=1566450535#gid=1566450535" target="_blank" rel="noopener" data-i18n="footerSheetName">XCONDA 마케팅 운영 시트 / Marketing Ops (캘린더 · UTM) — MHW 공유용</a></p>
       </footer>
 
@@ -1197,7 +1204,7 @@
           statusAria: { ko: '현황 요약', en: 'Summary' },
           statCampaigns: { ko: '캠페인 <b>3건</b> 확정', en: 'Campaigns <b>3</b> confirmed' },
           statChannels: { ko: '채널 <b>12개</b>', en: 'Channels <b>12</b>' },
-          statScheduled: { ko: '예정 게시물 <b>1건</b> · 11/15', en: 'Scheduled post <b>1</b> · Nov 15' },
+          statScheduled: { ko: 'GEO 측정 · Gemini <b>0%</b> (11/30)', en: 'GEO measurement · Gemini <b>0%</b> (Nov 30)' },
           statLog: { ko: '대장 기록 <b>1건</b> <span class="tag">예시</span>', en: 'Log entries <b>1</b> <span class="tag">Example</span>' },
           navCal: { ko: '캘린더', en: 'Calendar' },
           navGeoMeasure: { ko: 'GEO 측정', en: 'GEO Measurement' },
@@ -1211,7 +1218,7 @@
           expandAll: { ko: '모두 펼치기', en: 'Expand all' },
           collapseAll: { ko: '모두 접기', en: 'Collapse all' },
           howtoTitle: { ko: '사용법', en: 'How to use' },
-          howtoNote: { ko: '게시 링크를 만들 때 지키는 7가지 규칙입니다.', en: 'Seven rules to follow when you create a post link.' },
+          howtoNote: { ko: '게시 링크를 만들 때 지키는 10가지 규칙입니다.', en: 'Ten rules to follow when you create a post link.' },
           how1: { ko: '노란 칸(게시일 · 채널 · 캠페인 · content · 도착 URL)만 입력합니다. 채널과 캠페인은 목록에서 고릅니다.', en: 'Fill in the yellow cells only (post date, channel, campaign, content, landing URL). Pick the channel and campaign from the lists.' },
           how2: { ko: '최종 링크는 자동으로 만들어집니다. 그대로 복사해 게시물에 붙입니다.', en: 'The final link is built automatically. Copy it into your post as is.' },
           how3: { ko: '검사 결과가 OK가 아니면, 표시된 문제를 고친 뒤 게시합니다.', en: 'If the check is not OK, fix the issue shown before posting.' },
@@ -1293,7 +1300,7 @@
           gcalReload: { ko: '캘린더 다시 불러오기', en: 'Reload calendar' },
           gcalFallback: { ko: '캘린더가 비어 보이면 앱 안 브라우저가 외부 캘린더 표시를 막은 경우입니다. 위의 "Google 캘린더에서 열기" 버튼으로 직접 열면 일정을 볼 수 있습니다.', en: 'If the calendar looks empty, the in-app browser is blocking the embedded calendar. Use the "Open in Google Calendar" button above to view the events directly.' },
           geoMeasureTitle: { ko: 'GEO 측정', en: 'GEO Measurement' },
-          geoMeasureNote: { ko: 'AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/4(금) 대표 보고용 기준점이며, 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.', en: 'How often Xconda is mentioned in AI search answers — baseline and latest measurement. This is the baseline for the Dec 4 (Fri) CEO report; after the 10 content pieces are published, the weekly trend will show the effect.' },
+          geoMeasureNote: { ko: 'AI 검색 답변에서 엑스콘다가 얼마나 언급되는지, 기준점과 최신 측정으로 확인합니다. 12/1 중간 현황 보고를 제출했고, 12/4(금) 대표 정식 보고 예정입니다. 콘텐츠 10편 발행 후 주별 추이로 효과를 확인합니다.', en: 'How often Xconda is mentioned in AI search answers — baseline and latest measurement. An interim status report was submitted Dec 1; the formal report to the CEO is due Fri Dec 4. After the 10 content pieces are published, the weekly trend will show the effect.' },
           geoMeasureBase: { ko: '기준점 11/29 · Gemini 1회 <b>0%</b> (0/30)', en: 'Baseline Nov 29 · Gemini 1 run <b>0%</b> (0/30)' },
           geoMeasureLatest: { ko: '최신 11/30 · Gemini 3회 <b>0%</b> (0/90)', en: 'Latest Nov 30 · Gemini 3 runs <b>0%</b> (0/90)' },
           geoMeasureChange: { ko: '변화 <b>0%p</b>', en: 'Change <b>0pp</b>' },
@@ -1342,7 +1349,7 @@
           labelLanding2: { ko: '도착 URL', en: 'Landing URL' },
           copyBtn: { ko: '최종 링크 복사', en: 'Copy' },
           emptyNote: { ko: '대장 기록은 예시 1건뿐이고, 실제 기록은 아직 없습니다. 이 예시 행은 실제 기록을 시작하면 시트에서 지우는 행입니다.', en: 'No real entries yet — the row above is a format example.' },
-          footerDate: { ko: '기준일 2026-11-13 · UTM 규칙 v1.0 (2026-11-13 확정)', en: 'As of Nov 13, 2026 · UTM rules v1.0 (confirmed Nov 13, 2026)' },
+          footerDate: { ko: '기준일 2026-12-01 · UTM 규칙 v1.0 (2026-11-13 확정)', en: 'As of Dec 1, 2026 · UTM rules v1.0 (confirmed Nov 13, 2026)' },
           footerSheetLabel: { ko: '원본 시트:', en: 'Source sheet:' },
           footerSheetName: { ko: 'XCONDA 마케팅 운영 시트 / Marketing Ops (캘린더 · UTM) — MHW 공유용', en: 'XCONDA Marketing Ops (Calendar · UTM) — Shared with MHW' },
           collabTitle: { ko: 'MHW 협업 현황', en: 'Working with MHW' },
@@ -2724,5 +2731,50 @@
         initPublish();
       })();
     </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.5/dist/js/tabler.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  <script>
+  (function(){
+    if(!window.echarts)return;
+    var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var fg=dark?'#e5e5e5':'#333333';
+    var barsEl=document.getElementById('geoChartBars');
+    if(barsEl){
+      var bars=echarts.init(barsEl);
+      window.__geoBars=bars;
+      bars.setOption({
+        tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return v+'%';}},
+        legend:{data:['11/30 (90개 답변)','11/29 (30개 답변)'],textStyle:{color:fg}},
+        grid:{left:8,right:24,top:40,bottom:8,containLabel:true},
+        xAxis:{type:'value',max:70,axisLabel:{formatter:'{value}%',color:fg}},
+        yAxis:{type:'category',inverse:true,data:['Runway','LTX Studio','Higgsfield','Krea','Freepik','Xconda'],axisLabel:{color:fg}},
+        series:[
+          {name:'11/30 (90개 답변)',type:'bar',data:[61.1,20.0,8.9,5.6,2.2,0]},
+          {name:'11/29 (30개 답변)',type:'bar',data:[63.3,20.0,13.3,10.0,3.3,0]}
+        ]
+      });
+    }
+    var trendEl=document.getElementById('geoChartTrend');
+    if(trendEl){
+      var trend=echarts.init(trendEl);
+      window.__geoTrend=trend;
+      trend.setOption({
+        tooltip:{trigger:'axis',valueFormatter:function(v){return v+'%';}},
+        legend:{data:['Xconda','Runway'],textStyle:{color:fg}},
+        grid:{left:8,right:24,top:40,bottom:8,containLabel:true},
+        xAxis:{type:'category',data:['11/29','11/30','12/7 (예정)'],axisLabel:{color:fg}},
+        yAxis:{type:'value',max:70,axisLabel:{formatter:'{value}%',color:fg}},
+        series:[
+          {name:'Xconda',type:'line',data:[0,0,null]},
+          {name:'Runway',type:'line',data:[63.3,61.1,null]}
+        ]
+      });
+    }
+    window.addEventListener('resize',function(){
+      if(window.__geoBars)window.__geoBars.resize();
+      if(window.__geoTrend)window.__geoTrend.resize();
+    });
+  })();
+  </script>
   </body>
 </html>
