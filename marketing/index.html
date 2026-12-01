@@ -605,6 +605,17 @@
         </div>
 <p class="note-bar">12/7(월) 09:00 주간 측정 예정 — 2엔진(Gemini·Claude) × 30문항 × 3회. 측정 시점이 2개라 아직 추세 방향을 말하기는 이릅니다. / Next weekly measurement Mon Dec 7, 09:00 — 2 engines (Gemini, Claude) × 30 questions × 3 runs. Two time points are too few to call a direction.</p>
 <div class="card geo-chart-card"><div class="card-header"><h3 class="card-title">주별 추이 — 엑스콘다·Runway 언급률 / Weekly trend</h3></div><div class="card-body"><div id="geoChartTrend" style="height:280px" role="img" aria-label="주별 추이 꺾은선 차트: 엑스콘다 11/29 0%, 11/30 0%; Runway 11/29 63.3%, 11/30 61.1%"></div></div></div>
+<div class="card geo-chart-card">
+  <div class="card-header"><h3 class="card-title" data-i18n="geoRunTitle">측정 요청 / Request a measurement run</h3></div>
+  <div class="card-body">
+    <p data-i18n="geoRunNote">MHW에서 새 측정이 필요하면 여기서 요청할 수 있습니다. 요청하면 큐브베리 쪽에서 측정(Gemini·Claude, 30문항 × 3회)을 실행하고 결과가 이 페이지에 반영됩니다. 실행 중에는 시간이 걸리니 결과는 나중에 확인해 주세요. 요청은 한 번에 하나씩, 실행 후 24시간이 지나야 다시 요청할 수 있습니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+      <input id="geoRunToken" type="password" autocomplete="off" style="flex:1;min-width:180px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--panel);color:var(--text)" />
+      <button id="geoRunBtn" type="button" data-i18n="geoRunBtn" style="padding:8px 16px;border:1px solid var(--accent);border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;cursor:pointer">측정 요청하기</button>
+    </div>
+    <p id="geoRunStatus" class="note-bar" style="margin:4px 0 0">대기 중 — 요청이 없습니다.</p>
+  </div>
+</div>
 </div>
 </details>
 </section>
@@ -737,6 +748,9 @@
           geoMeasureBase: { ko: '기준점 11/29 · Gemini 1회 <b>0%</b> (0/30)', en: 'Baseline Nov 29 · Gemini 1 run <b>0%</b> (0/30)' },
           geoMeasureLatest: { ko: '최신 11/30 · Gemini 3회 <b>0%</b> (0/90)', en: 'Latest Nov 30 · Gemini 3 runs <b>0%</b> (0/90)' },
           geoMeasureChange: { ko: '변화 <b>0%p</b>', en: 'Change <b>0pp</b>' },
+          geoRunTitle: { ko: '측정 요청', en: 'Request a measurement run' },
+          geoRunNote: { ko: 'MHW에서 새 측정이 필요하면 여기서 요청할 수 있습니다. 요청하면 큐브베리 쪽에서 측정(Gemini·Claude, 30문항 × 3회)을 실행하고 결과가 이 페이지에 반영됩니다. 실행 중에는 시간이 걸리니 결과는 나중에 확인해 주세요. 요청은 한 번에 하나씩, 실행 후 24시간이 지나야 다시 요청할 수 있습니다.', en: 'If MHW needs a fresh measurement, request it here. Cubeberry will run the measurement (Gemini + Claude, 30 questions × 3 runs) and the results will appear on this page. A run takes a while, so please check back later. One request at a time, and you can request again 24 hours after a run finishes.' },
+          geoRunBtn: { ko: '측정 요청하기', en: 'Request a run' },
           geoMeasureLatestTitle: { ko: '최신 측정 — 2026-11-30 (Gemini 3회 반복)', en: 'Latest measurement — Nov 30, 2026 (Gemini, 3 runs)' },
           geoMeasureBaseTitle: { ko: '기준점 — 2026-11-29 (Gemini 1회)', en: 'Baseline — Nov 29, 2026 (Gemini, 1 run)' },
           geoMeasureEngineTitle: { ko: '엔진별 상태', en: 'Status by engine' },
@@ -924,6 +938,7 @@
           if (typeof renderPublish === 'function') renderPublish();
           if (typeof renderPublishNotice === 'function') renderPublishNotice();
           if (typeof renderPublishResult === 'function') renderPublishResult();
+          if (typeof renderGeoRun === 'function') renderGeoRun();
           if (typeof updatePreview === 'function') updatePreview();
           try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
         }
@@ -986,6 +1001,96 @@
         var collapseBtn = document.getElementById('collapseAllBtn');
         if (expandBtn) expandBtn.addEventListener('click', function () { foldDetails.forEach(function (d) { d.open = true; }); });
         if (collapseBtn) collapseBtn.addEventListener('click', function () { foldDetails.forEach(function (d) { d.open = false; }); });
+
+        /* ---------- GEO 측정 요청 (Cloudflare Worker) ---------- */
+        var GEO_RUN_URL = 'https://geo-run-request.wjwn93.workers.dev';
+        var GEO_RUN_TXT = {
+          ko: {
+            idle: '대기 중 — 요청이 없습니다.',
+            pending: '요청 접수됨 — 측정 대기 중입니다.',
+            running: '측정 실행 중입니다 — 끝나면 결과가 이 페이지에 반영됩니다.',
+            done: '최근 실행 완료',
+            failed: '최근 실행에 실패했습니다 — 다시 요청해 주세요.',
+            requesting: '요청 중…',
+            badToken: '요청 코드가 틀렸습니다. 코드를 확인해 주세요.',
+            queued: '이미 요청이 대기 중입니다.',
+            cooldown: '최근 실행 후 24시간이 지나야 다시 요청할 수 있습니다.',
+            error: '요청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+            tokenPh: '요청 코드 입력',
+            mention: '엑스콘다 언급률'
+          },
+          en: {
+            idle: 'Idle — no request yet.',
+            pending: 'Request received — waiting for the run.',
+            running: 'Measurement running — results will appear here when done.',
+            done: 'Last run finished',
+            failed: 'The last run failed — please request again.',
+            requesting: 'Requesting…',
+            badToken: 'Wrong request code. Please check the code.',
+            queued: 'A request is already queued.',
+            cooldown: 'You can request again 24 hours after the last run.',
+            error: 'Something went wrong. Please try again shortly.',
+            tokenPh: 'Enter request code',
+            mention: 'Xconda mention rate'
+          }
+        };
+        var geoRunState = null;
+        function renderGeoRun() {
+          if (typeof GEO_RUN_TXT === 'undefined') return;
+          var sEl = el('geoRunStatus');
+          if (!sEl) return;
+          var t = GEO_RUN_TXT[currentLang] || GEO_RUN_TXT.ko;
+          var st = geoRunState;
+          if (!st || st.status === 'idle') { sEl.textContent = t.idle; return; }
+          if (st.status === 'pending') sEl.textContent = t.pending + (st.requested_at ? ' (' + st.requested_at + ')' : '');
+          else if (st.status === 'running') sEl.textContent = t.running + (st.started_at ? ' (' + st.started_at + ')' : '');
+          else if (st.status === 'done') {
+            var r = st.result || {};
+            sEl.textContent = t.done + (st.finished_at ? ' (' + st.finished_at + ')' : '') + ' — ' + t.mention + ' ' + (r.xconda_rate != null ? r.xconda_rate + '%' : '—');
+          }
+          else if (st.status === 'failed') sEl.textContent = t.failed;
+          else sEl.textContent = t.idle;
+        }
+        function refreshGeoRunStatus() {
+          fetch(GEO_RUN_URL + '/status').then(function (res) { return res.json(); }).then(function (data) {
+            geoRunState = data.state || {status: 'idle'};
+            renderGeoRun();
+          }).catch(function () { /* keep previous text */ });
+        }
+        (function () {
+          var btn = el('geoRunBtn');
+          var input = el('geoRunToken');
+          if (!btn || !input) return;
+          input.setAttribute('placeholder', (GEO_RUN_TXT[currentLang] || GEO_RUN_TXT.ko).tokenPh);
+          btn.addEventListener('click', function () {
+            var t = GEO_RUN_TXT[currentLang] || GEO_RUN_TXT.ko;
+            var token = input.value.trim();
+            if (!token) { el('geoRunStatus').textContent = t.badToken; return; }
+            btn.disabled = true;
+            el('geoRunStatus').textContent = t.requesting;
+            fetch(GEO_RUN_URL + '/request', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({token: token})
+            }).then(function (res) {
+              return res.json().then(function (d) { return {ok: res.ok, d: d}; });
+            }).then(function (r) {
+              btn.disabled = false;
+              if (r.ok && r.d.ok) {
+                geoRunState = r.d.state;
+                renderGeoRun();
+                input.value = '';
+              } else if (r.d.error === 'bad_token') el('geoRunStatus').textContent = t.badToken;
+              else if (r.d.error === 'already_queued') { geoRunState = r.d.state; renderGeoRun(); }
+              else if (r.d.error === 'cooldown') el('geoRunStatus').textContent = t.cooldown;
+              else el('geoRunStatus').textContent = t.error;
+            }).catch(function () {
+              btn.disabled = false;
+              el('geoRunStatus').textContent = t.error;
+            });
+          });
+          refreshGeoRunStatus();
+        })();
 
       })();
     </script>
