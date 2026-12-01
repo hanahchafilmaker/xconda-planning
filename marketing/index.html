@@ -644,19 +644,6 @@
         </div>
 <p class="note-bar">12/7(월) 09:00 주간 측정 예정 — 4엔진 × 30문항 × 3회. 측정 시점이 2개라 아직 추세 방향을 말하기는 이릅니다. / Next weekly measurement Mon Dec 7, 09:00 — 4 engines × 30 questions × 3 runs. Two time points are too few to call a direction.</p>
 <div class="card geo-chart-card"><div class="card-header"><h3 class="card-title">주별 추이 — 엑스콘다·Runway 언급률 / Weekly trend</h3></div><div class="card-body"><div id="geoChartTrend" style="height:280px" role="img" aria-label="주별 추이 꺾은선 차트: 엑스콘다 11/29 0%, 11/30 0%; Runway 11/29 63.3%, 11/30 61.1%"></div></div></div>
-<h3>아직 남은 일 / Still pending</h3>
-<ul>
-  <li>OpenAI·Perplexity API 키 미발급 (Gemini 키 있음, Claude 12/1 연결 완료·1문항 검증됨) / OpenAI &amp; Perplexity API keys not yet issued (Gemini key available; Claude connected Dec 1, 1-question call verified)</li>
-  <li>월 예산 상한 미합의 / Monthly budget cap not agreed</li>
-  <li>0% 기준점 재측정 미실행 (동일 조건 ×3 + 브랜드 인식 대조 문항) / 0% baseline re-test not yet run (same conditions ×3 + brand-recognition control questions)</li>
-  <li>12/2 측정 v2 1차 실행 — Gemini+Claude로 가능, ChatGPT·Perplexity 2종 대기 / Dec 2 measurement v2 first run — possible with Gemini+Claude; ChatGPT &amp; Perplexity keys still pending</li>
-  <li>Hub Q&amp;A 초안 30건 완료이나 Notion 동기화 12회 연속 실패로 게시 병목 / Hub Q&amp;A 30 drafts done, but Notion sync failed 12 times in a row — publishing bottleneck</li>
-  <li>콘텐츠 10편 배정 최종: 차하나 1편(① 직접 집필) / 최종현 3편 / 김재환 3편 / 황보민혁 3편 — 12/7주부터 발행. 원본 1204_GEO.md 2장은 변경 전 배정(① 최종현, 차하나 0) 그대로라 12/4 전 정정 필요. / Content 10 pieces: Cha Hana 1 (①, writes it herself) / Choi Jong-hyun 3 / Kim Jae-hwan 3 / Hwangbo Minhyuck 3 — publishing from the week of Dec 7. Source 1204_GEO.md ch. 2 still shows the pre-change assignment (① Jong-hyun, Cha 0) — correct before Dec 4.</li>
-</ul>
-<p class="note-bar" data-i18n="geoMeasureMethod">측정 방법: 질문 30개 고정 · 4엔진 × 30문항 × 3회 반복 = 360호출/주 · 매주 월요일 09:00 · 지표: 언급률·SoM·출처 인용률·평균 언급 순서.</p>
-<p class="note-bar" data-i18n="geoMeasureCaution">주의: MHW 30/60/90 KPI 시트의 GEO Score 50.4 / SoM 30.5%와는 측정 방식이 달라 직접 비교하지 않습니다.</p>
-<p class="note-bar">측정 실행은 지금 수동입니다 (geo_som.py 직접 실행). 매주 월요일 09:00은 계획된 정기 측정이고, 대시보드에 "지금 측정" 버튼은 없습니다. / Test runs are manual today (run geo_som.py directly). The Monday 09:00 run is the planned weekly schedule; there is no "run test now" button on this dashboard.</p>
-<p data-i18n="geoMeasureReports">최신 리포트 파일: 리포트_20261130_0059.html · 리포트_20261129_0146.html — 측정 설계: 02-geo-som-measurement-design, 12/4 보고 초안: 1204_GEO.md</p>
 </div>
 </details>
 </section>
@@ -709,54 +696,6 @@
             </tbody>
           </table>
         </div>
-<h3>기사 상세</h3>
-<article class="sched-card">
-          <h3>기사 1 — 사업 성과 (플랫폼 소개 + 쇼케이스 통합)</h3>
-          <p class="sched-topic">가제: 큐브베리, AI 웹드라마 4편 제작 및 쇼케이스… Xconda 기반 AI 콘텐츠 제작 생태계 확대</p>
-          <p><strong>핵심 메시지:</strong> 큐브베리는 AI 툴 회사가 아니라 직접 드라마를 만드는 제작사이고, 그 제작을 가능하게 만든 것이 자체 플랫폼이다.</p>
-          <p><strong>리드 소재:</strong> KOCCA '뉴미디어 신기술 콘텐츠랩' 지원, 지상파 감독·작가 참여 4편, 11/27 서울영화센터 'AI WEB DRAMA SHOWCASE' 첫 공개. 회당 20분 안팎 미드폼 기획, 편당 평균 14분 파일럿.</p>
-          <div class="table-card">
-            <table>
-              <thead>
-                <tr><th scope="col">날짜</th><th scope="col">할 일</th><th scope="col">담당</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>12/1 (화)</td><td>원고 초안(1,200~1,500자) / Draft (1,200–1,500 chars)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
-                <tr><td>12/2 (수)</td><td>팩트체크(작품·감독·기관명·날짜·수치) / Fact-check (works, directors, org names, dates, figures)</td><td>차하나 PD / Cha Hana PD</td></tr>
-                <tr><td>12/3 (목)</td><td>대표 컨펌(문구·인용·이미지) / CEO approval (copy, quotes, images)</td><td>대표 / CEO</td></tr>
-                <tr><td>12/4 (금)</td><td>매체 확정·송출 예약 / Outlet confirmation & distribution booking</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
-                <tr><td>12/9 (수)~12/11 (금)</td><td>게재 (DDP 부스 개막 12/11에 맞춤) / Publication (timed to DDP booth opening Dec 11)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-<article class="sched-card">
-          <h3>기사 2 — 기술 성과 (Blocking Board 출시 + 특허)</h3>
-          <p class="sched-topic">가제: 큐브베리 Xconda, AI 영상 연출 기술 'Blocking Board' 출시… 관련 특허 출원으로 기술 경쟁력 강화</p>
-          <p><strong>핵심 메시지:</strong> 외부 모델을 연결만 하는 플랫폼이 아니라 연출 기술을 직접 개발하고 지식재산권을 확보하는 기술 기업.</p>
-          <p><strong>소재:</strong> 3D 평면도 기반 배우·카메라 동선 설계, Flex Board 최대 36컷 스토리보드와의 연동, Turn.</p>
-          <p style="background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600;">전제 조건: Blocking Board 정식 출시 공지 + 신규 특허 출원 완료 후 보도. 미완료 시 1월로 순연합니다. 출원번호·발명자·미공개 청구항 등 공보 미공개 정보는 보도하지 않으며, '특허 등록'과 '출원'을 혼용하지 않습니다.</p>
-          <div class="table-card">
-            <table>
-              <thead>
-                <tr><th scope="col">날짜</th><th scope="col">할 일</th><th scope="col">담당</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>12/2 (수)</td><td>특허 공보 확인 + 출시일 확정 / Patent gazette check + release date confirmation</td><td>차하나 PD / Cha Hana PD</td></tr>
-                <tr><td>12/8 (화)</td><td>원고 초안 / Draft</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
-                <tr><td>12/10 (목)</td><td>변리사·대표 공개 범위 확인 / Patent attorney & CEO disclosure scope check</td><td>차하나 PD / Cha Hana PD</td></tr>
-                <tr><td>12/12 (토)</td><td>대표 컨펌 / CEO approval</td><td>대표 / CEO</td></tr>
-                <tr><td>12/16 (수)~12/18 (금)</td><td>게재 (KBS아카데미 개강 12/17 전후) / Publication (around KBS Academy opening Dec 17)</td><td>황보민혁 PD / Hwangbo Minhyuck PD</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-<h3>페스티벌 준비</h3>
-<p><strong>주최 제공:</strong> 부스 설치·철거, 테이블 1개, 바의자 2개, 전기 1kW(콘센트 2구), 유선 인터넷 1회선.</p>
-<p><strong>자체 준비:</strong> 시연 장비(노트북·모니터 합계 1kW 이내), 멀티탭·연장선, 유선 LAN 케이블, 시연 콘텐츠 + 오프라인 백업, 명함·리플릿·QR 안내물, 관심 고객 접수 서식.</p>
-<p><strong>물류:</strong> 차량 5톤 이하·높이 3.5m 이하, 하역장은 하차·상차 약 30분만 주차 가능.</p>
-<p><strong>인력:</strong> 5명 교대(이진서·황보민혁·최종현·허재구·차하나) — 교대 운영으로 빈 시간 없이 상주. 부스 내 판매 불가, 벽체 내 별도 현수막 금지.</p>
-<p><strong>진행 상태:</strong> 벽체 그래픽 회신 완료, 최종 부스 이미지는 주최 측에서 아직 안 옴. 액션 플랜(시간·역할·고객 응대)은 12/10 오후 최종 결정.</p>
 </div>
 </details>
 </section>
