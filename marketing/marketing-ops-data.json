@@ -1,0 +1,124 @@
+{
+  "source": {
+    "spreadsheetId": "1XKUuIWapeVTnmbXXkqZKfsTAxmcLGahaxJ6EE3TmUWg",
+    "title": "XCONDA 마케팅 운영 시트 / Marketing Ops (캘린더·UTM) — MHW 공유용",
+    "snapshotAt": "2026-12-03T02:02:08Z",
+    "note": "스냅샷 — 시트를 바꾸면 이 파일을 다시 뽑아야 대시보드에 반영됩니다."
+  },
+  "channels": [
+    {
+      "channel": "Instagram (피드·릴스·스토리·프로필 / Feed·Reels·Stories·Bio)",
+      "utm_source": "instagram",
+      "utm_medium": "social",
+      "notes": ""
+    },
+    {
+      "channel": "YouTube 영상 설명란 / Video description",
+      "utm_source": "youtube",
+      "utm_medium": "video",
+      "notes": "GA4 Organic Video"
+    },
+    {
+      "channel": "YouTube 커뮤니티 탭 / Community tab",
+      "utm_source": "youtube",
+      "utm_medium": "social",
+      "notes": ""
+    },
+    {
+      "channel": "Facebook (페이지·그룹 / Page·Group)",
+      "utm_source": "facebook",
+      "utm_medium": "social",
+      "notes": ""
+    },
+    {
+      "channel": "X",
+      "utm_source": "x",
+      "utm_medium": "social",
+      "notes": "twitter 금지 / Do not use twitter"
+    },
+    {
+      "channel": "Threads",
+      "utm_source": "threads",
+      "utm_medium": "social",
+      "notes": ""
+    },
+    {
+      "channel": "LinkedIn",
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "notes": ""
+    },
+    {
+      "channel": "Reddit",
+      "utm_source": "reddit",
+      "utm_medium": "community",
+      "notes": "커스텀 채널 그룹 확인 필요 / Custom channel group to check"
+    },
+    {
+      "channel": "뉴스레터 / Newsletter",
+      "utm_source": "newsletter",
+      "utm_medium": "email",
+      "notes": "발송 도구 이름 쓰지 않음 / No tool names"
+    },
+    {
+      "channel": "Instagram 광고 / Ads",
+      "utm_source": "instagram",
+      "utm_medium": "paid",
+      "notes": ""
+    },
+    {
+      "channel": "Facebook 광고 / Ads",
+      "utm_source": "facebook",
+      "utm_medium": "paid",
+      "notes": ""
+    },
+    {
+      "channel": "YouTube 광고 / Ads",
+      "utm_source": "youtube",
+      "utm_medium": "paid",
+      "notes": "GA4 Paid Video"
+    }
+  ],
+  "campaigns": [
+    {
+      "utm_campaign": "flexboard_202611",
+      "purpose": "FLEXBOARD 11월 노출·가입 / FLEXBOARD November reach & sign-ups",
+      "landing_url": "https://www.xconda.ai/",
+      "issued": "2026-11-09",
+      "status": "확정 / Confirmed"
+    },
+    {
+      "utm_campaign": "case_kbs_202611",
+      "purpose": "KBS 다큐 사례 확산 / KBS documentary case study",
+      "landing_url": "https://hub.xconda.ai/en/post/kbs-documentary-seongmul-xconda/",
+      "issued": "2026-11-09",
+      "status": "확정 / Confirmed"
+    },
+    {
+      "utm_campaign": "hub_cta_202611",
+      "purpose": "허브 글 하단 CTA → www 가입 / Hub post CTA → www sign-ups",
+      "landing_url": "https://www.xconda.ai/",
+      "issued": "2026-11-14",
+      "status": "확정 / Confirmed"
+    }
+  ],
+  "approval": [
+    {
+      "title": "\\[TEST\\] 게시 역방향 테스트",
+      "notion_url": "https://app.notion.com/p/4182ebc017ad81febc62c776a48eb3ea",
+      "channel": "Hub Post",
+      "requested": "2026-11-23",
+      "status": "게시 Published",
+      "note": "",
+      "hub_url": "https://hub.xconda.ai/en/post/test-publish-v7",
+      "isTest": true
+    }
+  ],
+  "counts": {
+    "channels": 12,
+    "campaigns": 3,
+    "approvalTotal": 1,
+    "approvalRealPending": 0,
+    "approvalTestRows": 1
+  }
+}
