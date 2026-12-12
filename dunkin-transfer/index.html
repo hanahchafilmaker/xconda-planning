@@ -283,16 +283,16 @@ function renderPrice(){
 document.getElementById('priceSlider').addEventListener('input',renderPrice);
 document.getElementById('depositToggle').addEventListener('change',renderPrice);
 
-const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeAHud9SiFAhsQbNnPFk29_ly7ci4UrVFtoXjOwJPg6KIVimQ/formResponse";
+const LOG="https://dunkin-transfer-log.wjwn93.workers.dev/add";
 const QUESTIONS=[
-  {q:"보증금은 얼마예요? (만원)", entry:"entry.1279465506", key:"보증금(만원)", ph:"예: 4000"},
-  {q:"얼마에 팔고 싶어요? (만원)", entry:"entry.901058740", key:"희망 가격(만원)", ph:"예: 12500"},
-  {q:"임대차 계약은 언제 끝나나요?", entry:"entry.1267566743", key:"임대차 계약 만료일", ph:"예: 2028-06-30"},
-  {q:"가맹 계약은 언제 끝나나요?", entry:"entry.2063239570", key:"가맹 계약 만료일", ph:"예: 2029-07-01"},
-  {q:"커피머신 모델이 뭐예요?", entry:"entry.789643928", key:"커피머신 모델", ph:"머신 옆면 명판 확인"},
-  {q:"커피머신 오버홀(분해 청소) 한 적 있나요?", entry:"entry.1802453166", key:"커피머신 오버홀 여부·시기", ph:"예: 없음 / 2026년 3월"},
-  {q:"최근 한 달 매출은 얼마예요? (만원)", entry:"entry.1456451780", key:"최근 월매출(만원)", ph:"예: 2400"},
-  {q:"그 밖에 남길 말이 있나요?", entry:"entry.1274196663", key:"메모", ph:"자유롭게"}
+  {q:"보증금은 얼마예요? (만원)", field:"deposit", key:"보증금(만원)", ph:"예: 4000"},
+  {q:"얼마에 팔고 싶어요? (만원)", field:"price", key:"희망 가격(만원)", ph:"예: 12500"},
+  {q:"임대차 계약은 언제 끝나나요?", field:"lease", key:"임대차 계약 만료일", ph:"예: 2028-06-30"},
+  {q:"가맹 계약은 언제 끝나나요?", field:"franchise", key:"가맹 계약 만료일", ph:"예: 2029-07-01"},
+  {q:"커피머신 모델이 뭐예요?", field:"machine", key:"커피머신 모델", ph:"머신 옆면 명판 확인"},
+  {q:"커피머신 오버홀(분해 청소) 한 적 있나요?", field:"overhaul", key:"커피머신 오버홀 여부·시기", ph:"예: 없음 / 2026년 3월"},
+  {q:"최근 한 달 매출은 얼마예요? (만원)", field:"sales", key:"최근 월매출(만원)", ph:"예: 2400"},
+  {q:"그 밖에 남길 말이 있나요?", field:"memo", key:"메모", ph:"자유롭게"}
 ];
 let idx=0; const answers={};
 function renderFill(){
@@ -321,9 +321,9 @@ function next(){answers[QUESTIONS[idx].key]=document.getElementById('answer').va
 function skip(){answers[QUESTIONS[idx].key]='';idx++;renderFill();show();}
 document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')next()});
 async function submitAll(){
-  const fd=new FormData();
-  QUESTIONS.forEach(q=>fd.append(q.entry,answers[q.key]||''));
-  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});
+  const data={type:'질문 답변'};
+  QUESTIONS.forEach(q=>data[q.field]=answers[q.key]||'');
+  try{const r=await fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status);
     document.getElementById('saved').textContent='기록했어요 ✓';
   }catch(e){document.getElementById('saved').textContent='기록에 실패했어요. 인터넷을 확인하고 다시 눌러주세요.';}
 }
@@ -388,11 +388,8 @@ async function copyText(i,btn){
   catch(e){prompt('아래 문안을 복사하세요',flatChannels[i].text);}
 }
 async function saveChannel(i,btn){
-  const fd=new FormData();
-  fd.append('entry.666588601',flatChannels[i].name);
-  fd.append('entry.972287232',document.getElementById('chdate'+i).value);
-  fd.append('entry.1258364866','['+document.getElementById('chstatus'+i).value+'] '+document.getElementById('chans'+i).value);
-  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});btn.textContent='기록했어요 ✓';}
+  const data={type:'채널 기록',channel:flatChannels[i].name,chdate:document.getElementById('chdate'+i).value,status:document.getElementById('chstatus'+i).value,answer:document.getElementById('chans'+i).value};
+  try{const r=await fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status);btn.textContent='기록했어요 ✓';}
   catch(e){btn.textContent='기록 실패, 다시 눌러주세요';}
 }
 show();progress();renderPrice();renderFill();
