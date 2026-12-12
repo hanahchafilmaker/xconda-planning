@@ -259,7 +259,7 @@
           <tr><td>원가율 (약)</td><td>60%</td></tr>
           <tr><td>인건비 (월)</td><td>300만원</td></tr>
           <tr><td>임대료 (월)</td><td>300만원</td></tr>
-          <tr><td>보증금</td><td>4,000만원</td></tr>
+          <tr><td>보증금</td><td>4,000만원 ✅ 확정</td></tr>
           <tr><td>커피머신</td><td>WMF 2그룹 에스프레소 머신 (중고, 연식 2년 초과)</td></tr>
           <tr><td>커피머신 신품가</td><td>약 2,200만~2,600만원</td></tr>
           <tr><td>커피머신 중고 시세</td><td>약 450만~750만원</td></tr>
@@ -355,7 +355,7 @@ const QUESTIONS=[
   {q:"최근 한 달 매출은 얼마예요? (만원)", field:"sales", key:"최근 월매출(만원)", ph:"예: 2500"},
   {q:"그 밖에 남길 말이 있나요?", field:"memo", key:"메모", ph:"자유롭게"}
 ];
-let idx=0; const answers={};
+let idx=0; const answers={'보증금(만원)':'4000 (확정)'};
 function renderFill(){
   const ul=document.getElementById('fillList');ul.innerHTML='';
   QUESTIONS.forEach(q=>{
@@ -376,7 +376,7 @@ function show(){
   }
   document.getElementById('stepinfo').textContent=(idx+1)+' / '+QUESTIONS.length;
   document.getElementById('question').textContent=QUESTIONS[idx].q;
-  const a=document.getElementById('answer');a.value='';a.placeholder=QUESTIONS[idx].ph;a.focus();
+  const a=document.getElementById('answer');a.value=answers[QUESTIONS[idx].key]||'';a.placeholder=QUESTIONS[idx].ph;a.focus();
 }
 function next(){answers[QUESTIONS[idx].key]=document.getElementById('answer').value.trim();idx++;renderFill();show();}
 function skip(){answers[QUESTIONS[idx].key]='';idx++;renderFill();show();}
@@ -392,7 +392,7 @@ function downloadXlsx(){
   const rows=[["항목","내용"],
     ["손해 안 보는 최소 가격(만원)",12500],["현실 권리금 범위","7000만~1억원"],
     ["인수 금액(만원)",12000],["본사 양도 허락","완료 (2026-12-12)"],["월평균 매출(만원)",2503],["원가율 약","60%"],
-    ["인건비 월(만원)",300],["임대료 월(만원)",300],["보증금(만원)",4000],["커피머신","WMF 2그룹 (중고, 연식 2년 초과)"],["커피머신 신품가","약 2200만~2600만원"],["커피머신 중고 시세","약 450만~750만원"],
+    ["인건비 월(만원)",300],["임대료 월(만원)",300],["보증금(만원)","4000 (확정)"],["커피머신","WMF 2그룹 (중고, 연식 2년 초과)"],["커피머신 신품가","약 2200만~2600만원"],["커피머신 중고 시세","약 450만~750만원"],
     ...QUESTIONS.map(q=>[q.key,answers[q.key]||''])];
   const ws=XLSX.utils.aoa_to_sheet(rows);
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"던킨 양도");
