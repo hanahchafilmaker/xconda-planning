@@ -101,6 +101,25 @@
   .saleslabels{display:flex;gap:18px;margin:8px 6px 0;padding:0 6px}
   .saleslabels div{flex:1;text-align:center;font-size:16px;color:#666;font-weight:700}
   @media(max-width:480px){.kpis{grid-template-columns:1fr}.saleschart{gap:8px}.saleschart .amt{font-size:12px}}
+
+  html{scroll-behavior:smooth}
+  body{line-height:1.65}
+  h2{font-size:25px;letter-spacing:-.02em}
+  .card{padding:28px}
+  .nav{position:sticky;top:0;z-index:20;display:flex;gap:10px;flex-wrap:wrap;background:rgba(255,247,240,.96);padding:12px 0;margin-bottom:20px}
+  .nav a{flex:1;min-width:110px;text-align:center;background:#fff;color:#e4572e;border:2px solid #e4572e;border-radius:99px;padding:13px 10px;font-size:17px;font-weight:800;text-decoration:none}
+  .nav a:active{background:#e4572e;color:#fff}
+  section[id]{scroll-margin-top:84px}
+  .strategy{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .strat{border:2px solid #f3e6dc;border-radius:18px;padding:20px}
+  .strat h3{margin:0 0 10px;font-size:21px;color:#e4572e}
+  .strat ul{margin:0;padding:0;list-style:none}
+  .strat li{padding:7px 0 7px 30px;position:relative;font-size:17px;border-bottom:1px solid #faf0e8}
+  .strat li:last-child{border-bottom:0}
+  .strat li::before{content:"✓";position:absolute;left:2px;font-weight:900;color:#1a7f37}
+  .strat li.warnli::before{content:"!";color:#c92a2a}
+  .strat .big{font-size:24px;font-weight:900}
+  @media(max-width:820px){.strategy{grid-template-columns:1fr}.card{padding:22px}button,a.bigbtn{padding:18px 20px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -116,6 +135,7 @@
   <main id="app" hidden>
     <h1>🍩 던킨 양도 대시보드</h1>
     <p class="sub">손해 보지 않고 잘 팔고 나오기 — 한눈에 보기</p>
+    <nav class="nav"><a href="#price">💰 가격</a><a href="#strategy">🧭 전략</a><a href="#channels">🏪 채널</a><a href="#wizard">📝 입력</a></nav>
 
     <section class="kpis">
       <div class="kpi">
@@ -141,6 +161,40 @@
       </div>
     </section>
 
+
+    <section class="card" id="strategy" style="margin-bottom:18px;border:3px solid #e4572e">
+      <h2>🧭 판매 전략 — 이렇게 팔아요</h2>
+      <div class="verdict">높게 내놓고, 9,000만원 선에서 협상해요</div>
+      <div class="strategy">
+        <div class="strat"><h3>1. 가격</h3><ul>
+          <li><span class="big">1억 1천~1억 2천</span>으로 내놓기</li>
+          <li>협상 목표 <b>9,000만원</b>, 최저선은 민효가 정하기</li>
+          <li>채널마다 같은 가격 유지하기</li></ul></div>
+        <div class="strat"><h3>2. 타이밍</h3><ul>
+          <li><b>12월 지금</b> 매물 내놓기</li>
+          <li><b>1~2월</b> 창업 수요 시즌에 계약 목표</li>
+          <li>2~3주 반응 없으면 가격 조정이나 채널 추가</li></ul></div>
+        <div class="strat"><h3>3. 채널 순서</h3><ul>
+          <li>본사 허락 <b class="green">완료 ✅</b></li>
+          <li>아싸 무료 등록 + 점포라인 상담 <b>동시에</b></li>
+          <li>그다음 판다사자·지역 부동산 추가</li></ul></div>
+        <div class="strat"><h3>4. 설득 포인트</h3><ul>
+          <li>월평균 매출 <b>2,503만원</b> 안정적 (5개월 실매출 증빙)</li>
+          <li>본사 허락 완료, WMF 2그룹 장비</li>
+          <li>원가율 60%→평균 53%면 월 <b>175만원</b> 개선 여지</li>
+          <li>신규 창업 3.17억보다 양도가 훨씬 쌈</li>
+          <li>브랜드 평균 매출 유지 중</li></ul></div>
+        <div class="strat"><h3>5. 협상 전술</h3><ul>
+          <li>희망 가격 먼저 부르지 말고 적정가 먼저 듣기</li>
+          <li>수수료·광고비·전속은 서면으로 확인</li>
+          <li class="warnli">계약서에 바로 서명하지 않기</li>
+          <li>직원·단골에게 소문 나지 않게 순서 관리</li></ul></div>
+        <div class="strat"><h3>6. 제값 받는 준비</h3><ul>
+          <li>매출 증빙 챙기기</li>
+          <li>계약 만료일 확인하기</li>
+          <li>장비 명세 채우기</li></ul></div>
+      </div>
+    </section>
 
     <section class="card" style="margin-bottom:18px">
       <h2>📈 월별 실매출 (본사 앱 확인)</h2>
@@ -173,7 +227,7 @@
     </section>
 
     <div class="grid">
-      <section class="card full">
+      <section class="card full" id="price">
         <h2>💰 얼마에 팔면 얼마 손익일까요?</h2>
         <div class="label" style="font-size:17px;color:#888">막대를 움직여보세요</div>
         <input type="range" id="priceSlider" min="6000" max="13000" step="500" value="9000" aria-label="팔 가격">
@@ -279,7 +333,7 @@
         <p style="color:#666">WMF는 고급 브랜드라 시설값 설명에 도움이 돼요. 제조연월과 오버홀 이력을 채우면 사는 사람이 값을 덜 깎아요.</p>
       </section>
 
-      <section class="card full">
+      <section class="card full" id="channels">
         <h2>🏪 어디서 어떻게 내놓을까요?</h2>
         <p style="margin:0;color:#666">순서대로 해보세요. 버튼을 누르면 그 사이트가 열리고, 문안은 복사해서 붙여넣으면 돼요. 보내기 전에 직접 확인하세요. 자동으로 보내지 않아요.</p>
         <div id="stages"></div>
