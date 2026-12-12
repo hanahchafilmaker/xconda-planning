@@ -180,10 +180,11 @@
 
     <section class="card" id="strategy" style="margin-bottom:18px;border:3px solid #e4572e">
       <h2>🧭 판매 전략 — 이렇게 팔아요</h2>
-      <div class="verdict">높게 내놓고, 9,000만원 선에서 협상해요</div>
+      <div class="verdict">1억 3,000만원으로 내놓고 협상해요</div>
       <div class="strategy">
         <div class="strat"><h3>1. 가격</h3><ul>
-          <li><span class="big">1억 1천~1억 2천</span>으로 내놓기</li>
+          <li><span class="big">희망 1억 3,000만원</span>으로 내놓기</li>
+          <li>손해 안 보는 값 12,500만원보다 <b>500만원 높게</b> 시작해요</li>
           <li>협상 목표 <b>9,000만원</b>, 최저선은 민효가 정하기</li>
           <li>채널마다 같은 가격 유지하기</li></ul></div>
         <div class="strat"><h3>2. 타이밍</h3><ul>
@@ -254,12 +255,12 @@
         <div class="rangebar" aria-hidden="true">
           <div class="rangeband" style="left:46.7%;width:20%"></div>
           <div class="marker" style="left:60%"></div>
-          <div class="marker" style="left:76.7%"></div>
+          <div class="marker" style="left:86.7%"></div>
           <div class="marker" style="left:83.3%"></div>
         </div>
         <ul class="rangelegend">
           <li><i style="background:#ffb38a"></i>현실 범위 7,000만~1억원</li>
-          <li><i style="background:#e4572e"></i>협상 목표 9,000만원 · 내놓을 값 1.1억~1.2억 · 손해 안 보는 값 12,500만원</li>
+          <li><i style="background:#e4572e"></i>협상 목표 9,000만원 · 손해 안 보는 값 12,500만원 · 희망 1억 3,000만원</li>
         </ul>
         <div class="scale"><span>0</span><span>1억 5,000만원</span></div>
         <table id="priceTable" style="margin-top:20px">
@@ -270,12 +271,12 @@
       <section class="card">
         <h2>🎯 가격 전략</h2>
         <table>
-          <tr><td>내놓을 가격</td><td>1억 1,000만~1억 2,000만원</td></tr>
+          <tr><td>희망 가격 (내놓을 값)</td><td>1억 3,000만원</td></tr>
           <tr><td>협상 목표</td><td>9,000만원</td></tr>
           <tr><td>현실 범위</td><td>7,000만~1억원</td></tr>
           <tr><td>손해 안 보는 가격</td><td>12,500만원</td></tr>
         </table>
-        <p>처음부터 9,000만원으로 내놓으면 거기서 더 깎여요. 높게 내놓고 협상에서 내려오는 게 맞아요.</p>
+        <p>희망 1억 3,000만원은 손해 안 보는 값 12,500만원보다 500만원 높아요. 처음부터 9,000만원으로 내놓으면 거기서 더 깎여요. 높게 내놓고 협상에서 내려오는 게 맞아요.</p>
         <div class="cmp">
           <div style="font-weight:800">원가율 비교 — 이걸 낮추면 값이 올라가요</div>
           <div class="row"><div class="name">우리 매장</div><div class="track"><div class="fill" style="width:60%"></div></div><div class="val">60%</div></div>
@@ -405,7 +406,7 @@ function renderPrice(){
   el.className='bigresult '+(r.diff>=0?'green':'red');
   document.getElementById('priceDetail').textContent=
     '수수료 '+fmt(r.fee)+'를 빼고 '+fmt(r.got)+'를 받아요. 인수 권리금 '+fmt(basis())+' 기준 '+(r.diff>=0?'이익':'손해')+'예요.';
-  const rows=[6000,7000,8000,9000,10000,11000,12000,12500];
+  const rows=[6000,7000,8000,9000,10000,11000,12000,12500,13000];
   const table=document.getElementById('priceTable');
   table.querySelectorAll('tr.row').forEach(tr=>tr.remove());
   rows.forEach(p=>{
@@ -463,7 +464,7 @@ async function submitAll(){
 }
 function downloadXlsx(){
   const rows=[["항목","내용"],
-    ["손해 안 보는 최소 가격(만원)",12500],["현실 권리금 범위","7000만~1억원"],
+    ["희망 권리금(만원)",13000],["손해 안 보는 최소 가격(만원)",12500],["현실 권리금 범위","7000만~1억원"],
     ["권리금 인수 금액(만원)",12000],["총 투입(만원)",16000],["본사 양도 허락","완료 (2026-12-12)"],["월평균 매출(만원)",2503],["원가율 약","60%"],
     ["인건비 월(만원)",300],["임대료 월(만원)",300],["보증금(만원)","4000 (확정, 권리금과 따로, 양도 시 돌려받음)"],["커피머신","WMF 2그룹 (중고, 연식 2년 초과)"],["커피머신 신품가","약 2200만~2600만원"],["커피머신 중고 시세","약 450만~750만원"],
     ...QUESTIONS.map(q=>[q.key,answers[q.key]||''])];
