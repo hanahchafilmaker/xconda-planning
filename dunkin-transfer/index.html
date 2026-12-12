@@ -120,6 +120,22 @@
   .strat li.warnli::before{content:"!";color:#c92a2a}
   .strat .big{font-size:24px;font-weight:900}
   @media(max-width:820px){.strategy{grid-template-columns:1fr}.card{padding:22px}button,a.bigbtn{padding:18px 20px;font-size:19px}}
+
+  /* mobile overlap fixes */
+  .nav{flex-wrap:nowrap;gap:6px;padding:8px 0}
+  .nav a{flex:1 1 0;min-width:0;padding:9px 2px;font-size:15px;white-space:nowrap;overflow:hidden}
+  section[id]{scroll-margin-top:64px}
+  .rangebar{margin:18px 0 8px}
+  .rangelegend{list-style:none;margin:10px 0 6px;padding:0;font-size:15px;color:#555}
+  .rangelegend li{display:flex;align-items:flex-start;gap:8px;padding:3px 0}
+  .rangelegend i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:4px}
+  #priceTable td,#priceTable th{white-space:nowrap}
+  @media(max-width:480px){
+    #priceTable{font-size:15px}
+    #priceTable td,#priceTable th{padding:10px 4px}
+    .nav a{font-size:14px}
+    .card{padding:20px 16px}
+  }
 </style>
 </head>
 <body>
@@ -237,11 +253,15 @@
         <p style="color:#666;margin:8px 0 0">권리금 인수 12,000만원 기준으로 계산해요. 보증금 4,000만원은 따로 낸 돈이라 양도할 때 따로 돌려받아요. 수수료는 4%로 가정했어요.</p>
         <div class="rangebar" aria-hidden="true">
           <div class="rangeband" style="left:46.7%;width:20%"></div>
-          <div class="marker" style="left:60%"><span>협상 목표 9,000</span></div>
-          <div class="marker" style="left:76.7%"><span>내놓을 값 1.1억~1.2억</span></div>
-          <div class="marker" style="left:83.3%"><span>손해 안 보는 값</span></div>
+          <div class="marker" style="left:60%"></div>
+          <div class="marker" style="left:76.7%"></div>
+          <div class="marker" style="left:83.3%"></div>
         </div>
-        <div class="scale"><span>0</span><span>현실 범위 7,000만~1억원</span><span>1억 5,000만원</span></div>
+        <ul class="rangelegend">
+          <li><i style="background:#ffb38a"></i>현실 범위 7,000만~1억원</li>
+          <li><i style="background:#e4572e"></i>협상 목표 9,000만원 · 내놓을 값 1.1억~1.2억 · 손해 안 보는 값 12,500만원</li>
+        </ul>
+        <div class="scale"><span>0</span><span>1억 5,000만원</span></div>
         <table id="priceTable" style="margin-top:20px">
           <tr><th>파는 가격</th><th>수수료 빼고 받는 돈</th><th>손익</th></tr>
         </table>
